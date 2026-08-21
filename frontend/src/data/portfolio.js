@@ -8,6 +8,8 @@ export const IDENTITY = {
   positioning:
     "Building useful digital products, web applications, and systems that solve real problems.",
   availability: "Available for Projects",
+  avatarUrl:
+    "https://static.prod-images.emergentagent.com/jobs/f57255ce-82a0-495f-ac4b-6475d38c7d9b/images/04d23dccf633ff0be9a0647e3adb794eb547dd86f0b5019ade03e71c42c4b629.jpeg",
 };
 
 // NOTE: replace these placeholders with real accounts when ready.

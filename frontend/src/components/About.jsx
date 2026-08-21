@@ -1,9 +1,12 @@
 import React from "react";
 import { SectionHeading, Reveal, SpotlightCard } from "./Primitives";
-import { ABOUT } from "../data/portfolio";
+import ProfileCard from "./ProfileCard";
+import { ABOUT, IDENTITY } from "../data/portfolio";
 import { Terminal as TerminalIcon, Code2, Database, Bot, GraduationCap, Package } from "lucide-react";
 
 const fieldIcons = [Code2, TerminalIcon, Database, Bot, GraduationCap, Package];
+
+const scrollToContact = () => document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
 
 export const About = () => {
   return (
@@ -14,7 +17,7 @@ export const About = () => {
         title="Developer yang senang membangun sesuatu dari nol."
       />
 
-      <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
+      <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
         <Reveal className="lg:col-span-7">
           <p className="text-lg leading-relaxed text-zinc-300 sm:text-xl">{ABOUT.story}</p>
           <p className="mt-6 text-sm leading-relaxed text-zinc-400 sm:text-base">
@@ -37,18 +40,34 @@ export const About = () => {
               );
             })}
           </div>
-        </Reveal>
 
-        <Reveal className="lg:col-span-5" delay={0.1}>
-          <div className="grid grid-cols-2 gap-4">
+          <div className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-4">
             {ABOUT.stats.map((s, i) => (
-              <SpotlightCard key={i} className="p-6" data-testid={`about-stat-${i}`}>
-                <div className="font-mono text-3xl font-bold tracking-tight text-white sm:text-4xl">
+              <SpotlightCard key={i} className="p-5" data-testid={`about-stat-${i}`}>
+                <div className="font-mono text-2xl font-bold tracking-tight text-white sm:text-3xl">
                   {s.value}
                 </div>
-                <div className="mt-2 text-xs uppercase tracking-wider text-zinc-500">{s.label}</div>
+                <div className="mt-2 text-[11px] uppercase tracking-wider text-zinc-500">{s.label}</div>
               </SpotlightCard>
             ))}
+          </div>
+        </Reveal>
+
+        <Reveal className="flex justify-center lg:col-span-5" delay={0.1}>
+          <div className="w-full max-w-[340px]">
+            <ProfileCard
+              avatarUrl={IDENTITY.avatarUrl}
+              miniAvatarUrl={IDENTITY.avatarUrl}
+              name={IDENTITY.name}
+              title="Full Stack Developer"
+              handle="rdmfr"
+              status="Available"
+              contactText="Contact"
+              enableTilt
+              enableMobileTilt={false}
+              behindGlowColor="rgba(99, 102, 241, 0.55)"
+              onContactClick={scrollToContact}
+            />
           </div>
         </Reveal>
       </div>
