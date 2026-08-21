@@ -1,0 +1,475 @@
+{
+  "project_meta": {
+    "title": "M. Fadhilatur Ramadhan (RDMFR) — Full Stack Web Developer & Digital Product Builder Portfolio",
+    "positioning": "Building useful digital products, web applications, and systems that solve real problems.",
+    "art_direction": "Swiss-Precision Engineering meets Cybernetic Editorial Minimalism. Dark Void Matte Canvas (#090A0F) with deliberate tactical glows (Subtle Indigo/Cyan/Violet), high-tension typography, kinetic interactive React Bits components, terminal live status, and tactile spotlight frames.",
+    "target_grade": "Awwwards Site of the Day / SOTD Level Experimental Developer Portfolio",
+    "primary_language": "Bahasa Indonesia with industry standard English technical phrasing",
+    "theme_mode": "dark_default_with_tactile_light_toggle",
+    "file_extension_convention": ".js / .jsx (Pure React.js + Tailwind + Framer Motion)"
+  },
+  "visual_archetype_and_palette": {
+    "archetype": "Architectural High-Precision Dark (Archetype 2 + Archetype 4 hybrid)",
+    "description": "Never pure black #000000; instead a deep navy-tinted obsidian matrix with 1px structural hairline borders, refined noise texture, and muted cyber-violet/cyan luminescence.",
+    "css_variables_theme": {
+      "dark": {
+        "--background": "228 24% 5%",
+        "--background-subtle": "228 20% 8%",
+        "--background-elevated": "228 18% 12%",
+        "--foreground": "210 40% 98%",
+        "--foreground-muted": "217 19% 68%",
+        "--foreground-dim": "215 16% 47%",
+        "--card": "228 22% 7%",
+        "--card-border": "226 20% 16%",
+        "--card-hover-border": "234 60% 50%",
+        "--primary": "239 84% 67%",
+        "--primary-glow": "rgba(99, 102, 241, 0.25)",
+        "--accent-cyan": "192 90% 55%",
+        "--accent-violet": "262 83% 66%",
+        "--accent-emerald": "158 64% 52%",
+        "--border": "226 20% 16%",
+        "--border-light": "226 20% 22%",
+        "--ring": "239 84% 67%",
+        "--glass-bg": "rgba(10, 12, 18, 0.75)",
+        "--glass-border": "rgba(255, 255, 255, 0.08)",
+        "--noise-opacity": "0.035"
+      },
+      "light": {
+        "--background": "210 20% 98%",
+        "--background-subtle": "210 20% 94%",
+        "--background-elevated": "0 0% 100%",
+        "--foreground": "224 71% 4%",
+        "--foreground-muted": "220 9% 46%",
+        "--foreground-dim": "220 9% 65%",
+        "--card": "0 0% 100%",
+        "--card-border": "220 13% 91%",
+        "--primary": "239 84% 60%",
+        "--accent-cyan": "192 90% 40%",
+        "--accent-violet": "262 83% 58%",
+        "--border": "220 13% 90%"
+      }
+    },
+    "forbidden_colors": [
+      "#7351B7 (flat generic AI purple)",
+      "#1B93A4 (standard generic teal)",
+      "#00FF66 (harsh blinding neon lime across whole page)",
+      "#000000 (lifeless dead black without blue undertone)"
+    ]
+  },
+  "typography": {
+    "heading_font_family": "Plus Jakarta Sans / Outfit / Manrope, sans-serif",
+    "body_font_family": "Inter / Geist Sans, -apple-system, sans-serif",
+    "code_mono_font_family": "JetBrains Mono / Source Code Pro, monospace",
+    "scale_hierarchy": {
+      "hero_h1": "text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.08]",
+      "section_h2": "text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-white",
+      "sub_heading_h3": "text-xl sm:text-2xl font-semibold tracking-tight text-zinc-100",
+      "card_title_h4": "text-lg sm:text-xl font-medium text-zinc-100",
+      "body_lg": "text-base sm:text-lg text-zinc-300 leading-relaxed",
+      "body_base": "text-sm sm:text-base text-zinc-400 leading-normal",
+      "caption_mono": "font-mono text-xs uppercase tracking-[0.2em] text-indigo-400",
+      "status_pill": "font-mono text-[11px] uppercase tracking-wider font-semibold"
+    },
+    "rules": [
+      "NO H1 larger than text-6xl (avoid text-8xl poster disease).",
+      "All major section headers must feature an architectural chapter index label (e.g., // 01. ARCHITECTURE & VISION).",
+      "Tight tracking on all headers (tracking-tight or tracking-tighter).",
+      "Mono accents for file tags, terminal prompts, tech chips, git hashes, and metrics."
+    ]
+  },
+  "layout_and_spacing_system": {
+    "spacing_scale": "Tailwind standard with generous breathing room (py-24 to py-36 between major sections).",
+    "container_max_width": "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8",
+    "bento_grid_rules": "Tetris Grid (Mode A) with asymmetric column spans (col-span-12, col-span-8, col-span-4, col-span-6) and 1px hairline border separation.",
+    "surface_treatment": {
+      "crystal_glass_nav": "backdrop-blur-xl bg-[#090A0F]/80 border-b border-white/[0.08] shadow-[0_4px_30px_rgba(0,0,0,0.5)]",
+      "spotlight_card": "relative rounded-2xl bg-[#0e111a]/90 border border-white/[0.08] hover:border-indigo-500/40 transition-colors p-6 sm:p-8 overflow-hidden group",
+      "terminal_container": "rounded-xl bg-[#07090e] border border-white/10 shadow-2xl font-mono text-xs sm:text-sm",
+      "noise_texture": "pointer-events-none fixed inset-0 z-50 opacity-[0.03] bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:16px_16px]"
+    }
+  },
+  "react_bits_and_interactive_components": {
+    "split_text_hero": {
+      "name": "SplitText",
+      "role": "Hero headline kinetic staggered character/word reveal with smooth upward motion on page load.",
+      "implementation_notes": "Implemented with Framer Motion variants mapping through words/letters."
+    },
+    "spotlight_card": {
+      "name": "SpotlightCard",
+      "role": "Interactive flashlight radial gradient tracking mouse movement on project and service cards."
+    },
+    "interactive_terminal": {
+      "name": "LiveDeveloperTerminal",
+      "role": "Interactive terminal emulator in Hero with interactive commands (e.g., 'help', 'stack', 'projects', 'contact', 'clear', 'hire', 'bio')."
+    },
+    "dock_or_floating_tech_matrix": {
+      "name": "TechOrbMatrix / FloatingBadges",
+      "role": "Interactive tech stack pill grid with filtering (Backend, Frontend, Database, DevOps/Tools, Automation) and proficiency telemetry."
+    },
+    "editorial_marquee": {
+      "name": "SlowEditorialMarquee",
+      "role": "Ultra-smooth infinite ribbon for tech keywords and key positioning statements without flickering."
+    },
+    "project_case_modal": {
+      "name": "CaseStudyModal",
+      "role": "Rich modal showcasing architectural breakdown, problems solved, tech stack badges, live demo / GitHub links, and screenshots."
+    },
+    "github_activity_feed": {
+      "name": "GitHubCurrentlyBuilding",
+      "role": "Live or cached synced telemetry card showing recent repository commits, stars, active builds, and commit hash tags."
+    },
+    "custom_toast_and_feedback": {
+      "name": "SonnerToasts",
+      "role": "Tactile toast notifications when copying email, running terminal commands, or submitting the contact form."
+    }
+  },
+  "page_sections_architecture": [
+    {
+      "section_id": "navbar",
+      "title": "Sticky Architectural Navigation",
+      "layout": "Fixed top-0 left-0 right-0 z-50 px-4 sm:px-8 py-4 backdrop-blur-xl bg-[#090A0F]/80 border-b border-white/[0.08]",
+      "elements": [
+        "Brand Logo: 'RDMFR' in bold mono geometric type with a subtle pulsing green/cyan status dot ('Available for Q3/Q4 Projects')",
+        "Desktop Links: // 01. About, // 02. Stack, // 03. Projects, // 04. Labs, // 05. Experience, // 06. Contact",
+        "Primary CTA: 'Hire / Inquire' button with subtle glowing border (data-testid='nav-hire-btn')",
+        "Quick Action: 'Terminal Mode' toggle or Resume download link",
+        "Mobile Hamburger with smooth fullscreen frosted glass drawer"
+      ]
+    },
+    {
+      "section_id": "hero",
+      "title": "Kinetic Hero & Live Developer Terminal",
+      "layout": "Min-h-screen pt-32 pb-20 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative",
+      "left_column": {
+        "span": "lg:col-span-7",
+        "badge": "🟢 FULL STACK WEB DEVELOPER & DIGITAL PRODUCT BUILDER",
+        "headline": "Building Digital Products That Actually Solve Problems.",
+        "sub_headline": "Halo, saya M. Fadhilatur Ramadhan. Saya merancang dan membangun aplikasi web berkinerja tinggi, sistem otomasi tangguh, dan produk digital end-to-end dengan PHP/Laravel, React.js, Python, dan arsitektur database modern.",
+        "cta_cluster": [
+          "Button Primary: 'Lihat Featured Projects' (smooth scroll to #projects, data-testid='hero-explore-projects-btn')",
+          "Button Secondary: 'Buka Developer Terminal' (scrolls/focuses terminal, data-testid='hero-terminal-btn')",
+          "Availability Pill: '✓ Open for Freelance & Full-time Engineering Roles'"
+        ],
+        "metrics_ribbon": "3+ Years Crafting Systems • 25+ Production Deployments • 99.8% Client Satisfaction • Clean Architecture Advocate"
+      },
+      "right_column": {
+        "span": "lg:col-span-5",
+        "component": "Interactive Mac-style Terminal (LiveDeveloperTerminal) with typing animation, tabs ('terminal.sh', 'about.json', 'system.log'), command prompt where users can type 'help', 'skills', 'contact', and copy email button."
+      }
+    },
+    {
+      "section_id": "slow_editorial_marquee",
+      "title": "Signature Architectural Ticker",
+      "layout": "py-6 border-y border-white/[0.06] bg-[#0c0e17]/50 overflow-hidden",
+      "content": "LARAVEL 11 • REACT 19 • PYTHON AUTOMATION • RESTFUL APIS • MYSQL SCALING • TAILWIND CSS • DOCKER & CI/CD • DATA ANALYTICS • UX IMPLEMENTATION • FULL STACK ARCHITECTURE"
+    },
+    {
+      "section_id": "about_storytelling",
+      "title": "Manifesto & The Builder's Philosophy",
+      "chapter_index": "// 01. PHILOSOPHY & ABOUT",
+      "headline": "Bukan sekadar menulis baris kode — menciptakan solusi bernilai nyata.",
+      "layout": "Grid 12 cols: 5 cols portrait/workspace visual card with bio telemetry, 7 cols rich narrative breakdown",
+      "key_points": [
+        "Pragmatic Engineering: Mengutamakan skalabilitas, kebersihan kode, dan kemudahan perawatan di atas hype sesaat.",
+        "End-to-End Execution: Dari wireframe UX, perancangan skema database MySQL, arsitektur REST API, hingga deployment CI/CD.",
+        "Problem-Solver Mindset: Pengalaman nyata membangun sistem otomasi internal, manajemen data kompleks, dan interface interaktif responsif."
+      ]
+    },
+    {
+      "section_id": "tech_stack",
+      "title": "Interactive Engineering Matrix",
+      "chapter_index": "// 02. TECH STACK & CAPABILITIES",
+      "headline": "Tools & Technologies I Wield",
+      "sub_headline": "Filter berdasarkan layer sistem untuk melihat workflow dan tingkat spesialisasi.",
+      "categories": [
+        "All Stack",
+        "Backend & APIs",
+        "Frontend & UI/UX",
+        "Database & Systems",
+        "Data & Automation",
+        "DevOps & Tools"
+      ],
+      "technologies": [
+        {"name": "PHP / Laravel", "level": "Advanced / Primary", "experience": "Production Grade", "tag": "Backend", "desc": "Eloquent ORM, Multi-Auth, Job Queues, REST API, Livewire"},
+        {"name": "React.js / Next.js", "level": "Advanced / Primary", "experience": "Modern Hooks, SPAs", "tag": "Frontend", "desc": "Component-driven, Tailwind CSS, State Management, Framer Motion"},
+        {"name": "JavaScript (ES6+)", "level": "Expert", "experience": "Core Language", "tag": "Frontend", "desc": "Async/Await, DOM manipulation, TypeScript basics, Web APIs"},
+        {"name": "Python", "level": "Intermediate", "experience": "Scripting & Data", "tag": "Automation", "desc": "Web Scraping, Automation bots, Pandas, Data Extraction"},
+        {"name": "MySQL / PostgreSQL", "level": "Advanced", "experience": "Query Optimization", "tag": "Database", "desc": "Schema design, Indexing, Transactions, Stored Procedures"},
+        {"name": "RESTful API Architecture", "level": "Advanced", "experience": "API Standard", "tag": "Backend", "desc": "JSON Web Token (JWT), Rate Limiting, API Documentation (Postman/Swagger)"},
+        {"name": "Git & GitHub", "level": "Advanced", "experience": "Version Control", "tag": "Tools", "desc": "Branching strategies, Pull Requests, Merge Conflict resolution, Actions"},
+        {"name": "Tailwind CSS & Shadcn/UI", "level": "Expert", "experience": "Design Systems", "tag": "Frontend", "desc": "Pixel-perfect UI implementation, Design tokens, Responsive grids"},
+        {"name": "Data Analysis & Visuals", "level": "Intermediate", "experience": "Analytics", "tag": "Automation", "desc": "Recharts, Excel/CSV pipelines, Automated Reporting dashboards"}
+      ]
+    },
+    {
+      "section_id": "featured_projects",
+      "title": "Selected Works & Production Case Studies",
+      "chapter_index": "// 03. FEATURED WORK",
+      "headline": "Production Systems & Real-World Apps",
+      "sub_headline": "Setiap project dibangun untuk memecahkan masalah operasional, bisnis, atau pengalaman pengguna yang nyata.",
+      "projects": [
+        {
+          "id": "project-1",
+          "title": "Enterprise Resource & Logistics Dashboard (SaaS)",
+          "tagline": "Full Stack Web Application",
+          "stack": ["Laravel 11", "React.js", "MySQL", "Tailwind CSS", "REST API"],
+          "summary": "Platform manajemen inventori, tracking logistik, dan pelaporan keuangan real-time dengan multi-role access control dan ekspor analitik otomatis.",
+          "impact": "Mempercepat proses tracking operasional hingga 65% dan mengeliminasi redudansi input data manual.",
+          "image": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?crop=entropy&cs=srgb&fm=jpg&q=85",
+          "github_url": "https://github.com/rdmfr/logistics-erp-system",
+          "demo_url": "https://logistics-demo.rdmfr.dev",
+          "features": ["Multi-tenant authentication", "Automated PDF invoice generation", "Real-time stock alerts", "Interactive Recharts dashboard"]
+        },
+        {
+          "id": "project-2",
+          "title": "HR & Employee Performance Tracking Platform",
+          "tagline": "Digital Product & Management Portal",
+          "stack": ["React.js", "PHP REST API", "MySQL", "Framer Motion"],
+          "summary": "Sistem evaluasi kinerja karyawan komprehensif dengan metrik KPI dinamis, rekap absensi otomatis, dan approval workflow terstruktur.",
+          "impact": "Mengurangi waktu rekap bulanan HR dari 3 hari menjadi 15 menit.",
+          "image": "https://images.unsplash.com/photo-1763718528755-4bca23f82ac3?crop=entropy&cs=srgb&fm=jpg&q=85",
+          "github_url": "https://github.com/rdmfr/hr-performance-system",
+          "demo_url": "https://hr-tracker.rdmfr.dev",
+          "features": ["Custom scoring rubric matrix", "Bulk data import/export", "Interactive analytics chart", "Automated email notifications"]
+        },
+        {
+          "id": "project-3",
+          "title": "Python Data Extraction & Price Monitoring Engine",
+          "tagline": "Automation & Web Scraping Pipeline",
+          "stack": ["Python", "Selenium/BeautifulSoup", "MySQL", "FastAPI"],
+          "summary": "Bot otomasi cerdas yang mengekstrak ribuan katalog harga e-commerce harian, membersihkan data kotor, dan mengirim sinyal perubahan harga via Telegram/Email.",
+          "impact": "Mengumpulkan 50,000+ data points harian tanpa downtime dan menghasilkan insight competitive pricing.",
+          "image": "https://images.unsplash.com/photo-1526628953301-3e589a6a8b74?crop=entropy&cs=srgb&fm=jpg&q=85",
+          "github_url": "https://github.com/rdmfr/price-monitoring-bot",
+          "demo_url": "https://github.com/rdmfr/price-monitoring-bot",
+          "features": ["Proxy rotation & anti-bot bypass", "Data sanitization pipeline", "FastAPI querying endpoint", "Instant Telegram alert webhook"]
+        },
+        {
+          "id": "project-4",
+          "title": "Modern Healthcare & Clinic Booking System",
+          "tagline": "Full Stack Health-Tech App",
+          "stack": ["Laravel", "React.js", "MySQL", "Shadcn/UI"],
+          "summary": "Aplikasi reservasi jadwal dokter, rekam medis digital sederhana, dan antrean online dengan interface yang ramah lansia & mobile-first.",
+          "impact": "Mengurangi waktu tunggu pasien di klinik hingga 40% dan mencegah tumpang-tindih jadwal dokter.",
+          "image": "https://images.unsplash.com/photo-1547658719-da2b51169166?crop=entropy&cs=srgb&fm=jpg&q=85",
+          "github_url": "https://github.com/rdmfr/clinic-booking-platform",
+          "demo_url": "https://clinic-demo.rdmfr.dev",
+          "features": ["Interactive slot picker", "WhatsApp notification integration", "Medical history records", "Printable appointment receipt"]
+        }
+      ]
+    },
+    {
+      "section_id": "digital_products_lab",
+      "title": "Digital Products Lab & Things I'm Building",
+      "chapter_index": "// 04. LAB & WORKSHOP",
+      "headline": "Things I'm Building & Experimenting With",
+      "sub_headline": "Side projects, developer micro-tools, and experimental packages actively being built in the workshop.",
+      "items": [
+        {
+          "name": "DevKit CLI & Code Snippet Generator",
+          "status": "In Active Beta",
+          "status_color": "emerald",
+          "desc": "CLI tool untuk bootstrapping struktur REST API Laravel & boilerplate React components dalam hitungan detik.",
+          "tag": "Dev Tool"
+        },
+        {
+          "name": "AutoInvoice & WhatsApp Bot",
+          "status": "Work in Progress",
+          "status_color": "amber",
+          "desc": "Layanan micro-SaaS untuk UMKM guna mengirim invoice otomatis via pesan instan dengan payment gateway integrasi.",
+          "tag": "Automation / Micro-SaaS"
+        },
+        {
+          "name": "QueryPerf: MySQL Query Profiler",
+          "status": "Concept / Research",
+          "status_color": "indigo",
+          "desc": "Visualizer query execution plan untuk mendeteksi missing index dan query n+1 pada aplikasi Laravel.",
+          "tag": "Database Utility"
+        }
+      ]
+    },
+    {
+      "section_id": "services_what_i_build",
+      "title": "Services & What I Can Build For You",
+      "chapter_index": "// 05. CORE CAPABILITIES",
+      "headline": "Bagaimana Saya Bisa Membantu Project Anda?",
+      "services": [
+        {
+          "number": "01",
+          "title": "Custom Web Application Development",
+          "desc": "Membangun aplikasi web kustom dari nol dengan backend Laravel yang aman dan frontend React.js yang cepat, terstruktur, dan mudah dikembangkan.",
+          "deliverables": ["Arsitektur Database Scalable", "REST API Terstruktur", "Clean & Maintainable Code", "Production Deployment"]
+        },
+        {
+          "number": "02",
+          "title": "System Automation & Web Scraping",
+          "desc": "Otomatisasi alur kerja berulang, integrasi data antar sistem, bot data extraction, serta pipeline data yang menghemat waktu operasional tim Anda.",
+          "deliverables": ["Python Scraper / Crawlers", "Webhooks & Notifications", "Data Sanitization", "Scheduled Cron Tasks"]
+        },
+        {
+          "number": "03",
+          "title": "UI/UX to Production Implementation",
+          "desc": "Mengubah desain Figma menjadi website interaktif yang pixel-perfect, mobile responsive, dengan micro-interactions dan performa optimal.",
+          "deliverables": ["Tailwind CSS Implementation", "Framer Motion Animations", "Mobile-First Accessibility", "Lighthouse 95+ Score"]
+        },
+        {
+          "number": "04",
+          "title": "Database Optimization & API Integration",
+          "desc": "Mendesain ulang skema database yang lambat, memperbaiki query bottleneck, dan mengintegrasikan third-party API (Payment Gateway, WhatsApp, Logistics).",
+          "deliverables": ["Query Profiling & Indexing", "Third-Party Webhooks", "OAuth & Token Auth", "Security Hardening"]
+        }
+      ]
+    },
+    {
+      "section_id": "experience_timeline",
+      "title": "Career Journey & Milestones",
+      "chapter_index": "// 06. EXPERIENCE & TRACK RECORD",
+      "headline": "Perjalanan & Rekam Jejak Rekayasa Perangkat Lunak",
+      "timeline": [
+        {
+          "period": "2023 — SEKARANG",
+          "role": "Full Stack Web Developer & Digital Builder",
+          "company": "Freelance & Independent Projects",
+          "desc": "Mengerjakan solusi perangkat lunak end-to-end untuk berbagai klien bisnis dan UMKM. Membangun platform ERP, e-commerce, sistem booking, dan otomasi data."
+        },
+        {
+          "period": "2022 — 2023",
+          "role": "Web Developer & System Specialist",
+          "company": "Tech Solutions & Development Agency",
+          "desc": "Bertanggung jawab atas pengembangan modul backend Laravel, integrasi REST API, refactoring database MySQL, serta pembuatan dashboard analitik interaktif."
+        },
+        {
+          "period": "2021 — 2022",
+          "role": "Junior Web Developer & IT Automation Intern",
+          "company": "Software House & Digital Studio",
+          "desc": "Mengembangkan website interaktif, membuat skrip otomasi data extraction Python, dan mengelola version control Git dalam tim kolaboratif."
+        }
+      ]
+    },
+    {
+      "section_id": "github_activity",
+      "title": "Currently Building & GitHub Telemetry",
+      "chapter_index": "// 07. OPEN SOURCE & LAB ACTIVITY",
+      "headline": "Live Telemetry & Activity Feed",
+      "sub_headline": "Kode yang aktif ditulis, repository publik, dan status komitmen harian.",
+      "metrics": [
+        {"label": "Total Public Commits (2025-2026)", "value": "1,240+"},
+        {"label": "Production Projects", "value": "25+"},
+        {"label": "Code Uptime & Reliability", "value": "99.9%"},
+        {"label": "Preferred Core Stack", "value": "Laravel + React"}
+      ]
+    },
+    {
+      "section_id": "teaching_and_sharing",
+      "title": "Articles & Knowledge Sharing",
+      "chapter_index": "// 08. INSIGHTS & WRITING",
+      "headline": "Catatan Teknis & Berbagi Pengalaman",
+      "articles": [
+        {
+          "title": "Panduan Optimasi Query MySQL pada Aplikasi Laravel Berkapasitas Besar",
+          "read_time": "6 min read",
+          "tag": "Database & Backend",
+          "date": "Mei 2026"
+        },
+        {
+          "title": "Membangun State Management Bersih di React Menggunakan Custom Hooks & Context API",
+          "read_time": "5 min read",
+          "tag": "Frontend Engineering",
+          "date": "April 2026"
+        },
+        {
+          "title": "Strategi Web Scraping Python yang Tangguh Mengatasi Rate Limiting & Anti-Bot",
+          "read_time": "7 min read",
+          "tag": "Automation & Data",
+          "date": "Maret 2026"
+        }
+      ]
+    },
+    {
+      "section_id": "contact_and_cta",
+      "title": "Start a Project / Get In Touch",
+      "chapter_index": "// 09. LET'S CONNECT",
+      "headline": "Punya ide project atau butuh developer handal untuk tim Anda?",
+      "sub_headline": "Saya selalu terbuka untuk mendiskusikan project baru, kolaborasi produk digital, atau kesempatan kerja sama.",
+      "contact_details": {
+        "email": "contact@fadhilatur.dev",
+        "alt_email": "fadhilatur.ramadhan@gmail.com",
+        "location": "Indonesia (Remote / Hybrid Ready, UTC+7)",
+        "github": "https://github.com/rdmfr",
+        "linkedin": "https://linkedin.com/in/fadhilatur-ramadhan",
+        "whatsapp": "+62 812-XXXX-XXXX"
+      },
+      "form_fields": [
+        "Nama Lengkap (data-testid='contact-name-input')",
+        "Email Kerja (data-testid='contact-email-input')",
+        "Jenis Project / Keperluan (Dropdown: Web App, Automation, Consultation, Full-Time Hire) (data-testid='contact-subject-select')",
+        "Pesan / Detail Kebutuhan (data-testid='contact-message-input')",
+        "Tombol Kirim: 'Kirim Pesan Sekarang' (data-testid='contact-submit-btn')"
+      ]
+    },
+    {
+      "section_id": "footer",
+      "title": "Architectural Colophon Footer",
+      "layout": "py-16 border-t border-white/[0.08] bg-[#07080d] text-zinc-400 text-sm",
+      "content": "Crafted with precision by M. Fadhilatur Ramadhan (RDMFR). Built with React.js, Tailwind CSS, Framer Motion, and engineered for maximum performance & clarity. © 2026 All rights reserved."
+    }
+  ],
+  "image_urls": [
+    {
+      "category": "Hero & Profile Context",
+      "url": "https://images.unsplash.com/photo-1597239450996-ea7c2c564412?crop=entropy&cs=srgb&fm=jpg&q=85",
+      "description": "Minimalist modern software developer workspace with laptop and terminal screen in dark tone",
+      "recommended_use": "About section floating card and bio visual frame with dark overlay backdrop"
+    },
+    {
+      "category": "Project Mockup - Analytics & Logistics",
+      "url": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?crop=entropy&cs=srgb&fm=jpg&q=85",
+      "description": "Dark performance analytics and logistics monitoring dashboard screen",
+      "recommended_use": "Featured Project #1: Enterprise Logistics ERP & Analytics"
+    },
+    {
+      "category": "Project Mockup - HR & Performance Portal",
+      "url": "https://images.unsplash.com/photo-1763718528755-4bca23f82ac3?crop=entropy&cs=srgb&fm=jpg&q=85",
+      "description": "Clean modern web dashboard showing employee metrics and workflow",
+      "recommended_use": "Featured Project #2: HR & Performance Tracking Platform"
+    },
+    {
+      "category": "Project Mockup - Automation & Data Extraction",
+      "url": "https://images.unsplash.com/photo-1526628953301-3e589a6a8b74?crop=entropy&cs=srgb&fm=jpg&q=85",
+      "description": "Real-time monitoring telemetry and data analysis dark screen",
+      "recommended_use": "Featured Project #3: Python Price Monitoring & Automation Bot"
+    },
+    {
+      "category": "Project Mockup - Clinic Booking System",
+      "url": "https://images.unsplash.com/photo-1547658719-da2b51169166?crop=entropy&cs=srgb&fm=jpg&q=85",
+      "description": "Turned-on monitor displaying sleek web digital products and interactive interface",
+      "recommended_use": "Featured Project #4: Modern Healthcare & Clinic Booking System"
+    },
+    {
+      "category": "Developer Workspace Alt",
+      "url": "https://images.unsplash.com/photo-1575318634028-6a0cfcb60c59?crop=entropy&cs=srgb&fm=jpg&q=85",
+      "description": "Home office engineering workspace with dual screens and wooden desk",
+      "recommended_use": "Experience and Lab background subtle frame"
+    }
+  ],
+  "instructions_to_main_agent": [
+    "1. CREATE COMPLETE APP: Build the portfolio in /app/frontend/src/App.js (or modular components inside /app/frontend/src/components/) with all sections fully functional and interactive.",
+    "2. REACT BITS SIGNATURE COMPONENTS: Implement SplitText header reveal, SpotlightCard hover effect, Interactive Developer Terminal, and Slow Marquee using React + Framer Motion.",
+    "3. INTERACTIVE TERMINAL: The Hero terminal must accept real user commands like 'help', 'about', 'skills', 'projects', 'contact', 'clear', 'sudo', 'cat bio.txt' and output styled ASCII/terminal responses.",
+    "4. CASE STUDY MODAL: Clicking on any project card must open a detailed case study modal (using Radix/Shadcn dialog or custom animated modal) displaying full architecture breakdown, features list, live links, and tech stack tags.",
+    "5. CONTACT FORM & TOAST: Use Sonner to show beautiful toast notifications when contact form is submitted, when email is copied, or when terminal commands are run.",
+    "6. FILTERABLE TECH STACK: Allow users to click category tabs (All, Backend, Frontend, Database, Automation, Tools) to filter the interactive skills matrix with animated layout transitions.",
+    "7. DATA-TESTID COMPLIANCE: Every interactive button, input, navigation link, tab, modal trigger, and close button MUST contain distinct kebab-case `data-testid` attributes.",
+    "8. RESPONSIVENESS: Ensure mobile layout (grid-cols-1) is immaculate with touch-friendly paddings, smooth hamburger drawer, and readable typography scales."
+  ],
+  "UNIVERSAL GUIDELINES FOR MAIN AGENT": {
+    "anti_ai_slop_principles": [
+      "Avoid centered generic cards with heavy purple neon gradient overlays. Use crisp 1px borders with 8-15% white opacity, dark obsidian matte canvas (#090a0f), and subtle indigo/cyan accents.",
+      "Layer depth through z-index hierarchy, frosted glassmorphism (backdrop-blur-xl bg-[#090A0F]/80), and tactile subtle spotlight beams.",
+      "Do NOT apply universal transition (`transition: all`). Apply targeted transitions e.g. `transition: border-color 0.2s ease, transform 0.2s ease`.",
+      "Never center align the App container globally. Left-align dense content and narrative paragraphs.",
+      "Use modern pill-shaped status badges, monospace terminal tags, and numbered chapter indices (e.g. // 01. PHILOSOPHY).",
+      "Ensure all color contrast ratios exceed APCA and WCAG AA standards."
+    ]
+  }
+}

@@ -1,0 +1,147 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: 228 24% 5%;
+  --background-subtle: 228 20% 8%;
+  --background-elevated: 228 18% 12%;
+  --foreground: 210 40% 98%;
+  --foreground-muted: 217 19% 68%;
+  --foreground-dim: 215 16% 47%;
+  --card: 228 22% 7%;
+  --card-foreground: 210 40% 98%;
+  --popover: 228 22% 7%;
+  --popover-foreground: 210 40% 98%;
+  --primary: 239 84% 67%;
+  --primary-foreground: 210 40% 98%;
+  --secondary: 228 18% 12%;
+  --secondary-foreground: 210 40% 98%;
+  --muted: 228 18% 12%;
+  --muted-foreground: 217 19% 68%;
+  --accent: 228 18% 12%;
+  --accent-foreground: 210 40% 98%;
+  --accent-cyan: 192 90% 55%;
+  --accent-violet: 262 83% 66%;
+  --accent-emerald: 158 64% 52%;
+  --destructive: 0 62.8% 45%;
+  --destructive-foreground: 210 40% 98%;
+  --border: 226 20% 16%;
+  --input: 226 20% 16%;
+  --ring: 239 84% 67%;
+  --radius: 0.75rem;
+}
+
+* {
+  border-color: hsl(var(--border));
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: hsl(var(--background));
+}
+
+body {
+  margin: 0;
+  background-color: hsl(var(--background));
+  color: hsl(var(--foreground));
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5 {
+  font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+}
+
+.font-mono, code {
+  font-family: "JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+
+::selection {
+  background: hsl(239 84% 67% / 0.35);
+  color: #fff;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: hsl(228 24% 5%); }
+::-webkit-scrollbar-thumb {
+  background: hsl(226 20% 20%);
+  border-radius: 999px;
+  border: 2px solid hsl(228 24% 5%);
+}
+::-webkit-scrollbar-thumb:hover { background: hsl(239 84% 55%); }
+
+/* Fixed grain / noise overlay */
+.noise-overlay {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  opacity: 0.035;
+  background-image: radial-gradient(#ffffff 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+/* Ambient grid backdrop */
+.grid-backdrop {
+  background-image:
+    linear-gradient(to right, hsl(226 20% 16% / 0.5) 1px, transparent 1px),
+    linear-gradient(to bottom, hsl(226 20% 16% / 0.5) 1px, transparent 1px);
+  background-size: 64px 64px;
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 40%, transparent 100%);
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 40%, transparent 100%);
+}
+
+.text-gradient {
+  background: linear-gradient(120deg, #fff 20%, hsl(239 84% 78%) 55%, hsl(192 90% 65%) 90%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.glass {
+  background: rgba(10, 12, 18, 0.72);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.hairline {
+  border: 1px solid hsl(var(--border));
+}
+
+/* Marquee */
+@keyframes marquee-x {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.animate-marquee {
+  animation: marquee-x 34s linear infinite;
+}
+.marquee-pause:hover .animate-marquee {
+  animation-play-state: paused;
+}
+
+/* Terminal blinking cursor */
+@keyframes blink { 0%,49%{opacity:1} 50%,100%{opacity:0} }
+.cursor-blink { animation: blink 1s step-end infinite; }
+
+/* Focus visibility for accessibility */
+a:focus-visible, button:focus-visible, input:focus-visible,
+textarea:focus-visible, select:focus-visible, [tabindex]:focus-visible {
+  outline: 2px solid hsl(239 84% 67%);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .animate-marquee { animation: none; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
