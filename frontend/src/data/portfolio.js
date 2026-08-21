@@ -13,9 +13,9 @@ export const IDENTITY = {
 // NOTE: replace these placeholders with real accounts when ready.
 export const SOCIALS = {
   github: "https://github.com/Rdmfr",
-  linkedin: "#", // placeholder — ganti dengan URL LinkedIn asli
-  portfolio: "#", // placeholder — ganti dengan URL portfolio/website asli
-  email: "hello@rdmfr.dev", // placeholder — ganti dengan email asli
+  linkedin: "https://www.linkedin.com/in/rdmfr/",
+  portfolio: "https://masypipulosari.sch.id",
+  email: "rdmfr59@gmail.com",
 };
 
 export const NAV_LINKS = [
