@@ -1,3 +1,5 @@
+import profileImage from "../images/profile.jpeg";
+
 // Central portfolio data — edit here to add/update content.
 // Placeholder links are marked with `null` or "#"; replace with real URLs when available.
 
