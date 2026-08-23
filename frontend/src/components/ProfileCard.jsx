@@ -312,7 +312,7 @@ const ProfileCardComponent = ({
                       />
                     </div>
                     <div className="pc-user-text">
-                      <div className="pc-handle">@{handle}</div>
+                      <div className="pc-handle">{handle}</div>
                       <div className="pc-status">{status}</div>
                     </div>
                   </div>
@@ -329,8 +329,8 @@ const ProfileCardComponent = ({
                 </div>
               )}
             </div>
-            <div className="pc-content">
-              <div className="pc-details">
+            <div className="pc-content" aria-hidden="true">
+              <div className="pc-details" style={{ display: 'none' }}>
                 <h3>{name}</h3>
                 <p>{title}</p>
               </div>

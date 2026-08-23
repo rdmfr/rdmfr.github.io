@@ -59,8 +59,8 @@ export const About = () => {
               avatarUrl={IDENTITY.avatarUrl}
               miniAvatarUrl={IDENTITY.avatarUrl}
               name={IDENTITY.name}
-              title="Full Stack Developer"
-              handle="rdmfr"
+              title=""
+              handle="M. Fadhilatur Ramadhan"
               status="Available"
               contactText="Contact"
               enableTilt
