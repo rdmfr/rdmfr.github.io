@@ -4,6 +4,40 @@ import { Star, GitFork, ExternalLink, Github, Loader2, AlertCircle } from "lucid
 import { SectionHeading, Reveal } from "./Primitives";
 
 const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
+const GITHUB_USERNAME = "Rdmfr";
+
+const fetchGitHubActivity = async () => {
+  if (process.env.REACT_APP_BACKEND_URL) {
+    const { data } = await axios.get(`${API}/github`);
+    return data;
+  }
+
+  const [profileResponse, reposResponse] = await Promise.all([
+    axios.get(`https://api.github.com/users/${GITHUB_USERNAME}`),
+    axios.get(`https://api.github.com/users/${GITHUB_USERNAME}/repos`, {
+      params: { sort: "pushed", per_page: 100 },
+    }),
+  ]);
+  const repos = reposResponse.data;
+  const topRepos = repos
+    .filter((repo) => !repo.fork)
+    .sort((a, b) => (b.pushed_at || "").localeCompare(a.pushed_at || ""))
+    .slice(0, 6);
+
+  return {
+    profile: profileResponse.data,
+    stats: { total_stars: repos.reduce((total, repo) => total + repo.stargazers_count, 0) },
+    repos: topRepos.map((repo) => ({
+      name: repo.name,
+      description: repo.description,
+      html_url: repo.html_url,
+      language: repo.language,
+      stars: repo.stargazers_count,
+      forks: repo.forks_count,
+      pushed_at: repo.pushed_at,
+    })),
+  };
+};
 
 const timeAgo = (iso) => {
   if (!iso) return "";
@@ -20,8 +54,7 @@ export const GitHubActivity = () => {
 
   useEffect(() => {
     let alive = true;
-    axios
-      .get(`${API}/github`)
+    fetchGitHubActivity()
       .then((r) => { if (alive) { setData(r.data); setStatus("ok"); } })
       .catch(() => { if (alive) setStatus("error"); });
     return () => { alive = false; };

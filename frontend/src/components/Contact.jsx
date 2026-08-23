@@ -22,6 +22,13 @@ export const Contact = () => {
     }
     setLoading(true);
     try {
+      if (!process.env.REACT_APP_BACKEND_URL) {
+        const body = `Nama: ${form.name}\nEmail: ${form.email}\n\n${form.message}`;
+        window.location.href = `mailto:${SOCIALS.email}?subject=${encodeURIComponent(form.subject)}&body=${encodeURIComponent(body)}`;
+        toast.success("Draft email dibuka", { description: "Silakan kirim pesan melalui aplikasi email." });
+        setLoading(false);
+        return;
+      }
       const { data } = await axios.post(`${API}/contact`, form);
       if (data.emailed === false) {
         toast.success("Pesan tersimpan!", { description: "Terima kasih, pesanmu sudah kami terima." });

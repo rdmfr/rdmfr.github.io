@@ -16,7 +16,7 @@ export const Teaching = () => {
             </div>
             <p className="mt-5 text-base leading-relaxed text-zinc-300 sm:text-lg">
               Selain menjadi developer, saya juga mengajar Informatika dan Pemrograman
-              Berorientasi Objek — berbagi pengetahuan tentang fondasi dan praktik pengembangan
+              Berorientasi Objek, berbagi pengetahuan tentang fondasi dan praktik pengembangan
               perangkat lunak.
             </p>
           </div>

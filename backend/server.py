@@ -34,9 +34,9 @@ logger = logging.getLogger(__name__)
 
 # ------------------------- Email (Emergent managed Resend) -------------------------
 EMAIL_BASE_URL = "https://integrations.emergentagent.com"
-EMAIL_KEY = os.environ["EMERGENT_EMAIL_KEY"]
-EMAIL_FROM_NAME = os.environ["EMAIL_FROM_NAME"]
-OWNER_EMAIL = os.environ["OWNER_EMAIL"]
+EMAIL_KEY = os.environ.get("EMERGENT_EMAIL_KEY")
+EMAIL_FROM_NAME = os.environ.get("EMAIL_FROM_NAME", "RDMFR Portfolio")
+OWNER_EMAIL = os.environ.get("OWNER_EMAIL")
 GITHUB_USERNAME = os.environ.get("GITHUB_USERNAME", "Rdmfr")
 
 _SHORTENERS = ("bit.ly", "tinyurl.com", "t.co", "is.gd", "cutt.ly", "goo.gl", "rebrand.ly")

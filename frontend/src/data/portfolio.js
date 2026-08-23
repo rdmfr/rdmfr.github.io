@@ -1,4 +1,9 @@
 import profileImage from "../images/profile.jpeg";
+import erpImage from "../images/projects/erp-dashboard.png";
+import momentImage from "../images/projects/moment-dashboard.png";
+import rdclothImage from "../images/projects/rdcloth-dashboard.png";
+import sekolahImage from "../images/projects/sekolah-main.png";
+import skolaOneImage from "../images/projects/skolaone-dashboard.png";
 
 // Central portfolio data — edit here to add/update content.
 // Placeholder links are marked with `null` or "#"; replace with real URLs when available.
@@ -10,8 +15,7 @@ export const IDENTITY = {
   positioning:
     "Building useful digital products, web applications, and systems that solve real problems.",
   availability: "Available for Projects",
-  avatarUrl:
-    "https://static.prod-images.emergentagent.com/jobs/f57255ce-82a0-495f-ac4b-6475d38c7d9b/images/04d23dccf633ff0be9a0647e3adb794eb547dd86f0b5019ade03e71c42c4b629.jpeg",
+  avatarUrl: profileImage,
 };
 
 // NOTE: replace these placeholders with real accounts when ready.
@@ -114,33 +118,86 @@ export const TECH_GROUPS = [
 export const PROJECTS = [
   {
     id: "omnipos",
-    title: "OmniPOS Laravel Script",
-    category: "SaaS / POS / Laravel",
+    title: "OmniPOS ERP",
+    category: "ERP / POS / Laravel",
     status: "BUILDING",
-    image:
-      "https://static.prod-images.emergentagent.com/jobs/f57255ce-82a0-495f-ac4b-6475d38c7d9b/images/ec7ab7755a5319f8298dfbca9efbce632b8f7feb4e4d28988780571d73cee682.jpeg",
+    image: erpImage,
     description:
-      "Self-hosted Point of Sale system designed for businesses that need control over their own data and developers who need a customizable foundation.",
-    tech: ["Laravel", "PHP", "MySQL", "REST API", "Blade / JavaScript"],
+      "ERP dan Point of Sale self-hosted untuk UMKM, dengan perhitungan HPP berdasarkan skala usaha agar penentuan harga jual lebih terukur.",
+    tech: ["Laravel", "PHP", "MySQL", "HPP", "REST API", "Blade / JavaScript"],
     links: { project: null, source: null, demo: null }, // belum tersedia — jangan buat link palsu
     caseStudy: {
       problem:
         "Banyak bisnis kecil bergantung pada POS berbasis cloud yang mengunci data mereka dan menagih biaya langganan berulang. Developer juga kesulitan memodifikasi sistem tertutup untuk kebutuhan spesifik klien.",
       solution:
-        "POS self-hosted berbasis Laravel yang memberi bisnis kendali penuh atas data mereka, sekaligus menyediakan fondasi kode yang bersih dan mudah dikustomisasi untuk developer.",
+        "POS self-hosted berbasis Laravel yang memberi bisnis kendali penuh atas data, dilengkapi modul HPP untuk menghitung biaya berdasarkan skala UMKM dan membantu menentukan margin serta harga jual.",
       process:
-        "Perancangan skema database transaksi & inventori, pembangunan modul autentikasi multi-role, antarmuka kasir cepat, dan lapisan REST API untuk integrasi eksternal.",
+        "Perancangan skema transaksi, inventori, dan komponen biaya; pembangunan modul multi-role, antarmuka kasir, perhitungan HPP, serta lapisan REST API.",
       challenges:
         "Menjaga performa transaksi tetap cepat, memastikan konsistensi stok secara real-time, dan merancang struktur kode agar mudah diperluas tanpa mengorbankan kejelasan.",
       result:
-        "Fondasi POS modular yang dapat di-deploy sendiri, siap dikembangkan menjadi produk yang dapat dijual kembali (resellable).",
+        "Fondasi ERP modular yang dapat di-deploy sendiri dan membantu UMKM mengambil keputusan harga jual berbasis biaya, siap dikembangkan menjadi produk resellable.",
       architecture:
         "Laravel (MVC) + Blade/JavaScript untuk UI kasir, MySQL sebagai data store, dan REST API untuk sinkronisasi/integrasi pihak ketiga.",
     },
   },
   {
+    id: "moment",
+    title: "Moment",
+    category: "Digital Product / Invitation",
+    status: "BUILDING",
+    image: momentImage,
+    description: "Platform undangan digital dengan dashboard admin dan pilihan template untuk membuat momen acara lebih mudah dibagikan.",
+    tech: ["React", "Web Development", "Digital Product", "Dashboard"],
+    links: { project: null, source: null, demo: null },
+    caseStudy: {
+      problem: "Membuat dan mengelola undangan acara sering membutuhkan proses manual serta aset desain yang terpisah.",
+      solution: "Platform undangan digital yang menyatukan pembuatan undangan, template, galeri, dan pengelolaan konten dalam satu dashboard.",
+      process: "Perancangan alur admin, katalog template, halaman undangan, galeri, dan pengalaman berbagi yang responsif.",
+      challenges: "Menjaga pengalaman pembuatan konten tetap sederhana sambil memberi ruang untuk variasi tema acara.",
+      result: "Produk undangan digital yang siap dikembangkan dengan lebih banyak template dan fitur personalisasi.",
+      architecture: "React untuk antarmuka produk dan dashboard, dengan struktur konten yang disiapkan untuk integrasi backend.",
+    },
+  },
+  {
+    id: "skolaone",
+    title: "SkolaOne",
+    category: "Education Technology / Information System",
+    status: "BUILDING",
+    image: skolaOneImage,
+    description: "Sistem pendataan sekolah untuk mengelola absensi dan kebutuhan operasional warga sekolah.",
+    tech: ["Web Development", "Dashboard", "Attendance", "Education Technology"],
+    links: { project: null, source: null, demo: null },
+    caseStudy: {
+      problem: "Pendataan absensi dan aktivitas sekolah membutuhkan informasi yang rapi serta mudah diakses oleh peran yang berbeda.",
+      solution: "Sistem informasi sekolah dengan dashboard terpisah untuk admin, guru, dan wali agar data operasional lebih terarah.",
+      process: "Pemetaan peran pengguna, perancangan dashboard, dan penyusunan alur absensi serta pendataan sekolah.",
+      challenges: "Menyajikan data yang relevan untuk tiap peran tanpa membuat proses administrasi menjadi rumit.",
+      result: "Fondasi sistem pendataan sekolah yang dapat diperluas ke laporan, notifikasi, dan modul akademik.",
+      architecture: "Web application berbasis role-based dashboard dengan modul absensi dan data sekolah sebagai inti sistem.",
+    },
+  },
+  {
+    id: "sekolah",
+    title: "Website Sekolah",
+    category: "Web Development / Education",
+    status: "LIVE",
+    image: sekolahImage,
+    description: "Website sekolah untuk menyampaikan profil, informasi, program, dan aktivitas sekolah kepada publik.",
+    tech: ["Web Development", "CMS", "Responsive UI", "Education"],
+    links: { project: "https://masypipulosari.sch.id", source: null, demo: "https://masypipulosari.sch.id" },
+    caseStudy: {
+      problem: "Sekolah membutuhkan pusat informasi publik yang mudah diperbarui dan nyaman diakses dari perangkat mobile.",
+      solution: "Website sekolah yang menempatkan identitas, informasi utama, dan konten kegiatan dalam struktur navigasi yang jelas.",
+      process: "Penyusunan struktur halaman, pengolahan konten sekolah, dan implementasi tampilan responsif.",
+      challenges: "Menyeimbangkan kebutuhan informasi yang beragam dengan tampilan yang tetap mudah dipindai.",
+      result: "Kanal digital sekolah yang membantu publik menemukan informasi resmi dengan cepat.",
+      architecture: "Website responsif dengan halaman informasi terstruktur dan konten yang dapat dikelola sesuai kebutuhan sekolah.",
+    },
+  },
+  {
     id: "elden-sentiment",
-    title: "Elden Ring Sentiment Analysis",
+    title: "BERT Sentiment Analysis",
     category: "Machine Learning / NLP",
     status: "EXPERIMENT",
     image:
@@ -184,8 +241,7 @@ export const PROJECTS = [
     title: "RdCloth",
     category: "Digital Business / E-Commerce",
     status: "LIVE",
-    image:
-      "https://static.prod-images.emergentagent.com/jobs/f57255ce-82a0-495f-ac4b-6475d38c7d9b/images/04071f30a1eb48910c2c4be697a2929d2e32cbed485dda5b9a3c30242ae652e0.jpeg",
+    image: rdclothImage,
     description:
       "A custom apparel business experiment combining physical products, social media marketing, marketplace distribution, and a custom-built website.",
     tech: ["React", "Web Development", "E-Commerce", "Digital Marketing"],

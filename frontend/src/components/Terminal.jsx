@@ -32,7 +32,7 @@ const COMMANDS = {
   ],
   projects: () => {
     scrollTo("projects");
-    return ["Membuka Featured Projects...", "→ OmniPOS, Elden Ring Sentiment Analysis, RdCloth"];
+    return ["Membuka Featured Projects...", "→ OmniPOS ERP, BERT, Moment, SkolaOne, Sekolah, RdCloth"];
   },
   contact: () => {
     scrollTo("contact");
