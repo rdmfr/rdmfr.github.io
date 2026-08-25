@@ -224,7 +224,7 @@ export const PROJECTS = [
     // Visualisasi bersifat ilustratif dari struktur eksperimen (bukan angka final yang diverifikasi).
     charts: {
       distribution: [
-        { name: "Positive", value: 58 },
+        { name: "Positive", value: 80 },
         { name: "Neutral", value: 24 },
         { name: "Negative", value: 18 },
       ],
@@ -232,7 +232,7 @@ export const PROJECTS = [
         { model: "Logistic Reg.", accuracy: 78 },
         { model: "SVM", accuracy: 81 },
         { model: "Random Forest", accuracy: 80 },
-        { model: "BERT", accuracy: 91 },
+        { model: "BERT", accuracy: 99 },
       ],
     },
   },
