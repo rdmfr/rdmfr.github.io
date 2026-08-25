@@ -47,11 +47,11 @@ git push origin main
 5. Buka tab **Actions** dan tunggu workflow **Deploy portfolio to GitHub Pages** selesai.
 6. Akses `https://rdmfr.github.io`.
 
-Setiap push baru ke branch `main` akan menjalankan deployment otomatis. Pada GitHub Pages, GitHub Activity memakai GitHub API langsung dari browser. Form kontak akan membuka draft email; backend FastAPI hanya digunakan jika `REACT_APP_BACKEND_URL` production dikonfigurasi.
+Setiap push baru ke branch `main` akan menjalankan deployment otomatis. GitHub Activity mengambil profil dan repository terbaru langsung dari GitHub API di browser, sehingga deployment static gratis tidak membutuhkan backend. Form kontak membuka draft email melalui aplikasi email pengguna.
 
-## Menjalankan backend
+## Backend opsional
 
-Backend FastAPI diperlukan agar section GitHub Activity dapat mengambil repository terbaru. File `backend/.env` minimal perlu berisi `MONGO_URL`, `DB_NAME`, `CORS_ORIGINS`, dan `GITHUB_USERNAME`. Konfigurasi email hanya diperlukan jika form kontak digunakan.
+Backend FastAPI hanya diperlukan jika fitur penyimpanan pesan kontak atau integrasi server-side ingin diaktifkan. Fitur utama portfolio dan GitHub Activity tetap berjalan tanpa backend.
 
 ```powershell
 cd backend

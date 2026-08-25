@@ -3,15 +3,9 @@ import axios from "axios";
 import { Star, GitFork, ExternalLink, Github, Loader2, AlertCircle } from "lucide-react";
 import { SectionHeading, Reveal } from "./Primitives";
 
-const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
 const GITHUB_USERNAME = "Rdmfr";
 
 const fetchGitHubActivity = async () => {
-  if (process.env.REACT_APP_BACKEND_URL) {
-    const { data } = await axios.get(`${API}/github`);
-    return data;
-  }
-
   const [profileResponse, reposResponse] = await Promise.all([
     axios.get(`https://api.github.com/users/${GITHUB_USERNAME}`),
     axios.get(`https://api.github.com/users/${GITHUB_USERNAME}/repos`, {
@@ -55,7 +49,7 @@ export const GitHubActivity = () => {
   useEffect(() => {
     let alive = true;
     fetchGitHubActivity()
-      .then((r) => { if (alive) { setData(r.data); setStatus("ok"); } })
+      .then((result) => { if (alive) { setData(result); setStatus("ok"); } })
       .catch(() => { if (alive) setStatus("error"); });
     return () => { alive = false; };
   }, []);
