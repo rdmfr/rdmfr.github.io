@@ -28,8 +28,12 @@
   --radius: 0.75rem;
 }
 
+/* Ruang untuk navbar sticky (atas) & tombol WA melayang (bawah):
+   berlaku untuk lompatan anchor dan elemen yang difokus lewat keyboard. */
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+  scroll-padding-bottom: 88px;
   background-color: #F1F0E8;
 }
 
@@ -54,7 +58,6 @@ body {
 }
 
 /* Section anchors: beri ruang untuk navbar fixed */
-section[id] { scroll-margin-top: 84px; }
 
 /* Marquee */
 @keyframes marquee-x {
@@ -62,7 +65,9 @@ section[id] { scroll-margin-top: 84px; }
   to { transform: translateX(-50%); }
 }
 .animate-marquee { animation: marquee-x 40s linear infinite; }
-.marquee-pause:hover .animate-marquee { animation-play-state: paused; }
+.marquee-pause:hover .animate-marquee,
+.marquee-pause:focus-within .animate-marquee,
+.marquee-pause.is-paused .animate-marquee { animation-play-state: paused; }
 
 /* Focus visibility */
 a:focus-visible, button:focus-visible, input:focus-visible,

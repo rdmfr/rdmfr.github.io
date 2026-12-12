@@ -40,7 +40,7 @@ const BrowserFrame = ({ src, alt, caption }) => (
 );
 
 const AlfalahCard = ({ p, onOpen }) => (
-  <article id={`project-${p.id}`} className="group relative mt-10 scroll-mt-24 flex flex-wrap items-center gap-9 rounded-3xl border border-sand-line bg-paper p-5 transition-colors hover:border-olive sm:p-6">
+  <article id={`project-${p.id}`} className="group relative mt-10 flex flex-wrap items-center gap-9 rounded-3xl border border-sand-line bg-paper p-5 transition-colors hover:border-olive sm:p-6">
     <div className="min-w-0 flex-[999_1_540px]">
       <BrowserFrame src={p.image} alt={p.imageAlt} caption={p.imageCaption} />
     </div>
@@ -61,7 +61,7 @@ const AlfalahCard = ({ p, onOpen }) => (
 );
 
 const AtapCard = ({ p, onOpen }) => (
-  <article id={`project-${p.id}`} className="group relative mt-6 scroll-mt-24 flex flex-wrap-reverse items-center gap-9 rounded-3xl border border-sand-line bg-paper p-5 transition-colors hover:border-olive sm:p-6">
+  <article id={`project-${p.id}`} className="group relative mt-6 flex flex-wrap-reverse items-center gap-9 rounded-3xl border border-sand-line bg-paper p-5 transition-colors hover:border-olive sm:p-6">
     <div className="min-w-0 flex-[1_1_340px]">
       <p className="m-0 flex flex-wrap items-center gap-x-2.5 gap-y-1">
         <StatusBadge status={p.status} />
@@ -79,7 +79,7 @@ const AtapCard = ({ p, onOpen }) => (
             href={waLink(p.cta.text)}
             target="_blank"
             rel="noopener noreferrer"
-            className="relative z-10 inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-olive px-4 py-2 text-sm font-semibold text-rice no-underline transition-colors hover:bg-[#344A37]"
+            className="relative z-10 inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap rounded-full bg-olive px-4 py-2 lg:min-h-0 text-sm font-semibold text-rice no-underline transition-colors hover:bg-[#344A37]"
             data-testid="atap-cta"
           >
             <MessageCircle className="h-4 w-4" aria-hidden="true" />
@@ -170,7 +170,7 @@ export const Projects = () => {
                 <button
                   type="button"
                   onClick={() => openById(x.relatedProjectId)}
-                  className="mt-3 inline-flex items-center gap-1 text-sm font-bold text-olive underline decoration-sand-strong underline-offset-4 hover:text-turmeric-deep"
+                  className="-my-3 mt-0 inline-flex items-center gap-1 py-3 text-sm font-bold text-olive underline decoration-sand-strong underline-offset-4 hover:text-turmeric-deep"
                 >
                   Lihat contoh: BERT Sentiment Analysis
                 </button>

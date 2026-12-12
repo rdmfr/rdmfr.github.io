@@ -20,7 +20,7 @@ const waFromForm = (f) =>
   );
 
 const inputCls =
-  "w-full rounded-[10px] border border-sand-strong bg-paper px-3.5 py-3 text-[15px] font-normal text-ink placeholder:text-[#7D877C] transition-colors focus:border-olive focus:outline-none";
+  "w-full rounded-[10px] border border-sand-strong bg-paper px-3.5 py-3 text-base font-normal sm:text-[15px] text-ink placeholder:text-[#7D877C] transition-colors focus:border-olive focus:outline-none";
 const labelCls = "flex flex-col gap-1.5 text-[13px] font-bold text-ink";
 
 export const Contact = () => {

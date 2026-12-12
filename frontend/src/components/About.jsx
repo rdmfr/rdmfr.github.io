@@ -54,7 +54,7 @@ export const About = () => {
                 <a
                   href="#contact"
                   onClick={scrollToContact}
-                  className="shrink-0 whitespace-nowrap rounded-full bg-rice px-4 py-2 text-sm font-bold text-olive no-underline transition-colors hover:bg-white"
+                  className="inline-flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-full bg-rice px-4 py-2 text-sm lg:min-h-0 font-bold text-olive no-underline transition-colors hover:bg-white"
                   data-testid="about-contact-btn"
                 >
                   Contact

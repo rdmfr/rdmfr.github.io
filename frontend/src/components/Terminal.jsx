@@ -103,7 +103,7 @@ export const Terminal = () => {
 
   return (
     <div
-      className="w-full max-w-[560px] overflow-hidden rounded-2xl bg-ink font-mono text-[13px] text-sand sm:text-sm"
+      className="w-full max-w-[560px] overflow-hidden rounded-2xl bg-ink font-mono focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-turmeric-deep text-[13px] text-sand sm:text-sm"
       onClick={() => inputRef.current?.focus()}
       data-testid="hero-terminal"
     >
@@ -115,7 +115,7 @@ export const Terminal = () => {
         <button
           type="button"
           onClick={(e) => { e.stopPropagation(); copyEmail(); }}
-          className="ml-auto shrink-0 whitespace-nowrap rounded-md border border-[#5B6A5D] px-2 py-0.5 text-xs text-turmeric-light transition-colors hover:border-turmeric-light"
+          className="relative ml-auto shrink-0 whitespace-nowrap rounded-md border border-[#5B6A5D] px-2 py-0.5 after:absolute after:-inset-x-1 after:-inset-y-[11px] after:content-[''] text-xs text-turmeric-light transition-colors hover:border-turmeric-light"
           data-testid="terminal-copy-email"
         >
           copy email
@@ -139,7 +139,7 @@ export const Terminal = () => {
             value={input}
             onChange={(e) => setInput(e.target.value)}
             onKeyDown={onKey}
-            className="min-w-0 flex-1 bg-transparent text-rice caret-turmeric-light outline-none placeholder:text-[#8E9A8C]"
+            className="min-w-0 flex-1 bg-transparent text-base text-rice sm:text-sm caret-turmeric-light outline-none placeholder:text-[#8E9A8C]"
             placeholder="type 'help'"
             aria-label="Terminal input"
             spellCheck={false}

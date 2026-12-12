@@ -47,13 +47,13 @@ export const Hero = () => {
             </a>
           </div>
 
-          <ul className="m-0 mt-[22px] flex list-none flex-wrap gap-x-[18px] gap-y-2 p-0 text-sm font-semibold" aria-label="Tautan sosial">
+          <ul className="m-0 mt-[22px] flex list-none flex-wrap gap-x-[18px] gap-y-3 p-0 text-sm font-semibold" aria-label="Tautan sosial">
             {socialLinks.map((s) => (
               <li key={s.key}>
                 <a
                   href={s.href}
                   {...(s.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                  className="text-olive underline decoration-sand-strong underline-offset-4 transition-colors hover:text-turmeric-deep"
+                  className="-my-1.5 inline-block py-1.5 text-olive underline decoration-sand-strong underline-offset-4 transition-colors hover:text-turmeric-deep"
                   data-testid={`hero-social-${s.key}`}
                 >
                   {s.label}

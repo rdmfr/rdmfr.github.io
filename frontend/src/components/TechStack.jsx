@@ -33,7 +33,7 @@ export const TechStack = () => {
               type="button"
               onClick={() => setActive(t.key)}
               aria-pressed={active === t.key}
-              className={`whitespace-nowrap rounded-full border px-4 py-2 text-sm font-semibold transition-colors ${
+              className={`min-h-11 whitespace-nowrap rounded-full border px-4 py-2 text-sm lg:min-h-0 font-semibold transition-colors ${
                 active === t.key
                   ? "border-olive bg-olive text-rice"
                   : "border-sand-strong bg-transparent text-olive hover:border-olive"
