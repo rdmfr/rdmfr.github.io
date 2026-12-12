@@ -1,39 +1,76 @@
-import profileImage from "../images/profile.jpeg";
-import erpImage from "../images/projects/erp-dashboard.png";
-import momentImage from "../images/projects/moment-dashboard.png";
-import rdclothImage from "../images/projects/rdcloth-dashboard.png";
-import sekolahImage from "../images/projects/sekolah-main.png";
-import skolaOneImage from "../images/projects/skolaone-dashboard.png";
+import profileImage from "../assets/portfolio/profile.webp";
+import erpImage from "../assets/portfolio/erp-dashboard.webp";
+import momentImage from "../assets/portfolio/moment-dashboard.webp";
+import rdclothImage from "../assets/portfolio/rdcloth-dashboard.webp";
+import sekolahImage from "../assets/portfolio/sekolah-main.webp";
+import skolaOneImage from "../assets/portfolio/skolaone-dashboard.webp";
+import bertImage from "../assets/portfolio/bert-sentiment.webp";
+import alfalahHome from "../assets/portfolio/alfalah-beranda.webp";
+import alfalahMobile from "../assets/portfolio/alfalah-mobile.webp";
+import alfalahJurusan from "../assets/portfolio/alfalah-jurusan.webp";
+import alfalahPortfolio from "../assets/portfolio/alfalah-portfolio.webp";
+import alfalahStruktur from "../assets/portfolio/alfalah-struktur.webp";
+import atapBeranda from "../assets/portfolio/atap-beranda.webp";
+import atapKenalan from "../assets/portfolio/atap-kenalan.webp";
+import atapLaporan from "../assets/portfolio/atap-laporan.webp";
+import atapQris from "../assets/portfolio/atap-qris.webp";
+import atapStok from "../assets/portfolio/atap-stok.webp";
+import atapPdf from "../assets/portfolio/atap-pdf.webp";
+import atapLogo from "../assets/portfolio/atap-logo.webp";
 
 // Central portfolio data — edit here to add/update content.
-// Placeholder links are marked with `null` or "#"; replace with real URLs when available.
+// Data yang belum tersedia ditulis `null` dan tidak ditampilkan; daftar lengkapnya ada di TODO-KONTEN.md.
 
 export const IDENTITY = {
   name: "M. Fadhilatur Ramadhan",
+  fullName: "M. Fadhilatur Ramadhan, S.Kom.",
   logo: "RDMFR",
-  role: "Full Stack Web Developer & Digital Product Builder",
+  role: "Technology & Digital Skills Professional",
+  roles: ["Web Developer", "Data Analyst", "IT Educator", "Digital Skills Trainer", "Founder of RdDev"],
   positioning:
-    "Building useful digital products, web applications, and systems that solve real problems.",
+    "Menghubungkan teknologi, data, pendidikan, dan solusi digital untuk menciptakan sesuatu yang bermanfaat.",
   availability: "Available for Projects",
   avatarUrl: profileImage,
 };
 
-// NOTE: replace these placeholders with real accounts when ready.
+export const SITE_URL = "https://rdmfr.netlify.app/";
+
 export const SOCIALS = {
   github: "https://github.com/Rdmfr",
   linkedin: "https://www.linkedin.com/in/rdmfr/",
   portfolio: "https://masypipulosari.sch.id",
+  portfolioLabel: "Website Sekolah",
   email: "rdmfr59@gmail.com",
+  whatsapp: "6282219077215",
 };
 
+export const WA_DEFAULT_TEXT =
+  "Halo, saya melihat portfolio Anda di rdmfr.netlify.app dan ingin berdiskusi tentang project.";
+
+export const waLink = (text = WA_DEFAULT_TEXT) =>
+  `https://wa.me/${SOCIALS.whatsapp}?text=${encodeURIComponent(text)}`;
+
 export const NAV_LINKS = [
-  { id: "home", label: "Home", index: "00" },
-  { id: "about", label: "About", index: "01" },
-  { id: "projects", label: "Projects", index: "02" },
-  { id: "services", label: "Services", index: "03" },
-  { id: "building", label: "Building", index: "04" },
-  { id: "contact", label: "Contact", index: "05" },
+  { id: "home", label: "Home" },
+  { id: "about", label: "About" },
+  { id: "projects", label: "Projects" },
+  { id: "services", label: "Services" },
+  { id: "building", label: "Building" },
+  { id: "contact", label: "Contact" },
 ];
+
+// Penomoran section 01–09 sesuai urutan di halaman.
+export const SECTIONS = {
+  about: { index: "01", kicker: "About me" },
+  stack: { index: "02", kicker: "Tech stack" },
+  projects: { index: "03", kicker: "Featured projects" },
+  services: { index: "04", kicker: "Services" },
+  building: { index: "05", kicker: "The lab" },
+  experience: { index: "06", kicker: "Experience" },
+  github: { index: "07", kicker: "GitHub activity" },
+  teaching: { index: "08", kicker: "Teaching & sharing" },
+  contact: { index: "09", kicker: "Contact" },
+};
 
 export const HERO = {
   badge: "Available for Projects",
@@ -43,8 +80,15 @@ export const HERO = {
 };
 
 export const ABOUT = {
-  story:
-    "Saya adalah developer yang senang membangun sesuatu dari nol. Dari website sederhana, sistem informasi, REST API, automation, hingga digital product yang dapat digunakan dan dijual kembali.",
+  title: "Developer yang senang membangun sesuatu dari nol.",
+  // Narasi diperbarui sesuai data profil terbaru.
+  paragraphs: [
+    "Saya adalah lulusan S1 Teknik Informatika dengan ketertarikan pada pengembangan teknologi, analisis data, dan pendidikan digital.",
+    "Saya berpengalaman sebagai pendidik di bidang Informatika dan Pemrograman Berorientasi Objek (PBO), serta sebagai Web Developer dan Data Analyst melalui RdDev, inisiatif pengembangan solusi digital yang saya dirikan.",
+    "Dalam perjalanan profesional, saya terlibat dalam pengembangan aplikasi, pengolahan dan analisis data, pemanfaatan teknologi AI, serta pembuatan solusi yang berangkat dari kebutuhan pengguna. Salah satunya ATAP, aplikasi kasir Android untuk membantu pengelolaan transaksi dan operasional usaha.",
+    "Saya juga tertarik pada pengembangan kompetensi digital, khususnya bagaimana teknologi bisa dipahami dan dimanfaatkan berbagai kalangan lewat pembelajaran yang praktis dan aplikatif.",
+    "Bagi saya, teknologi bukan sekadar kode atau sistem, melainkan cara menciptakan solusi yang memberi manfaat nyata.",
+  ],
   fields: [
     "Web Development",
     "Software Development",
@@ -60,6 +104,16 @@ export const ABOUT = {
     { value: "Always", label: "Building" },
   ],
 };
+
+// Skills & Expertise — tanpa persentase (tidak ada dasar pengukuran).
+export const SKILLS = [
+  { group: "Web Development", items: ["Website Development", "Frontend Development", "Backend Development"] },
+  { group: "Data Analytics", items: ["Data Processing", "Data Analysis", "Microsoft Excel", "Excel VBA"] },
+  { group: "Artificial Intelligence", items: ["Natural Language Processing", "Machine Learning", "AI Tools & Workflows"] },
+  { group: "Software Development", items: ["Android Application Development", "Object-Oriented Programming", "System Development"] },
+  { group: "IT Education", items: ["Computer Science Education", "Programming Instruction", "Digital Skills Training"] },
+  { group: "Digital Marketing", items: ["Digital Promotion", "Content Strategy", "Digital Marketing Fundamentals"] },
+];
 
 export const TECH_GROUPS = [
   {
@@ -112,6 +166,110 @@ export const TECH_GROUPS = [
       { name: "PyTorch", desc: "Deep learning" },
       { name: "Transformers", desc: "NLP & BERT models" },
     ],
+  },
+];
+
+// Dua project terbaru — tampil sebagai kartu besar di atas grid Featured Projects.
+export const FEATURED_NEW = [
+  {
+    id: "alfalah",
+    title: "Website SMKS Al-Falah",
+    category: "School Website / CMS",
+    status: "NEW",
+    statusNote: "Akan rilis",
+    image: alfalahHome,
+    imageAlt: "Beranda Website SMKS Al-Falah versi desktop, tampilan dengan data contoh",
+    imageCaption: "Tampilan dengan data contoh",
+    description:
+      "Website profil resmi sekolah dengan CMS: jurusan DKV & PPLG, portfolio karya siswa, direktori guru, struktur organisasi dinamis, berita, galeri, dan tombol PPDB.",
+    tech: ["React", "TypeScript", "Express", "Prisma", "MySQL"],
+    // Belum live: tombol "Lihat website" disembunyikan sampai ada link (lihat TODO-KONTEN.md).
+    links: { project: null, source: null, demo: null },
+    gallery: [
+      { src: alfalahHome, alt: "Beranda Website SMKS Al-Falah, desktop", caption: "Beranda (desktop)" },
+      { src: alfalahMobile, alt: "Beranda Website SMKS Al-Falah di layar HP", caption: "Beranda (HP)", portrait: true },
+      { src: alfalahJurusan, alt: "Halaman program keahlian DKV dan PPLG", caption: "Halaman jurusan" },
+      { src: alfalahPortfolio, alt: "Halaman portfolio siswa dengan filter jurusan, kategori, dan tahun", caption: "Portfolio siswa" },
+      { src: alfalahStruktur, alt: "Bagan struktur organisasi sekolah yang disusun dinamis dari CMS", caption: "Struktur organisasi" },
+    ],
+    galleryNote: "Semua tangkapan layar memakai data contoh, bukan data dan foto asli sekolah.",
+    caseStudy: {
+      problem:
+        "Sekolah butuh identitas digital resmi yang bisa diperbarui sendiri, mulai dari profil, jurusan DKV & PPLG, karya siswa, guru, struktur organisasi, berita, sampai akses PPDB, tanpa harus mengubah kode setiap ada informasi baru.",
+      solution:
+        "Website profil publik dengan CMS berbasis peran (Superadmin, Admin Konten, Editor). Teks hero, statistik, struktur organisasi, menu, hingga tombol PPDB diambil dari database lewat REST API, jadi perubahan di dashboard langsung tampil di situs.",
+      process:
+        "Dimulai dari PRD dan sitemap, lalu perancangan sekitar 20 tabel database dengan Prisma, REST API Express dengan validasi Zod, halaman publik React, dan dashboard CMS. Desain diajukan ke pihak sekolah sebelum rilis.",
+      challenges:
+        "Struktur organisasi harus dinamis (relasi atasan–bawahan, bukan bagan statis), file media tidak boleh terhapus selama masih dipakai, dan akses admin harus aman: JWT di cookie HttpOnly, pemeriksaan CSRF, rate limit, serta batas hak akses per peran.",
+      result:
+        "Desain sudah disetujui (ACC) pihak sekolah dan website sedang disiapkan untuk rilis.",
+      architecture:
+        "React 19 + TypeScript + Vite + Tailwind → Express REST API (/api/v1, Zod, Multer, JWT) → Prisma ORM → MySQL 8 (produksi) / SQLite (pengembangan lokal).",
+    },
+  },
+  {
+    id: "atap",
+    title: "Atap: Aplikasi Kasir & Stok",
+    category: "Android / POS",
+    status: "LIVE",
+    image: atapBeranda,
+    imageAlt: "Layar beranda aplikasi kasir Atap di HP Android",
+    logo: atapLogo,
+    posters: [
+      { src: atapKenalan, alt: "Poster Kenalan dengan ATAP: aplikasi kasir Android untuk usaha kecil" },
+      { src: atapLaporan, alt: "Poster Laporan Usaha ATAP: ringkasan penjualan dan stok" },
+    ],
+    description:
+      "Kasir Android untuk usaha kecil yang tetap jalan tanpa internet: tunai, QRIS, atau campuran; struk sesuai identitas toko; stok opname; tukar barang; laporan PDF; akun Owner, Supervisor, Kasir.",
+    tech: ["Kotlin", "Android", "Offline-first"],
+    links: { project: null, source: null, demo: null },
+    features: [
+      "Kasir & manajemen transaksi",
+      "Pembayaran tunai, QRIS, dan campuran",
+      "Hitung kembalian otomatis",
+      "Manajemen produk & inventori",
+      "Stok opname",
+      "Manajemen shift",
+      "Laporan penjualan & ekspor PDF",
+    ],
+    gallery: [
+      { src: atapQris, alt: "Layar pembayaran QRIS di aplikasi Atap", caption: "Pembayaran QRIS", portrait: true },
+      { src: atapStok, alt: "Layar review selisih stok opname di aplikasi Atap", caption: "Review selisih stok opname", portrait: true },
+      { src: atapPdf, alt: "Laporan usaha Atap dalam format PDF", caption: "Laporan PDF", portrait: true },
+    ],
+    caseStudy: {
+      problem:
+        "Usaha kecil butuh kasir yang tetap jalan saat internet putus, menerima berbagai cara bayar, dan mencatat stok tanpa buku manual.",
+      solution:
+        "Aplikasi kasir Android yang offline-first: transaksi tunai, QRIS, atau campuran dengan kembalian otomatis, struk sesuai identitas toko, manajemen produk dan stok, stok opname, tukar barang, shift, serta laporan penjualan yang bisa diekspor ke PDF.",
+      process:
+        "Dirancang mengikuti alur kerja kasir harian (transaksi, pembayaran, struk, stok, laporan). Setiap peran, yaitu Owner, Supervisor, dan Kasir, mendapat akses sesuai tugasnya.",
+      challenges:
+        "Menjaga data transaksi dan stok tetap konsisten tanpa koneksi internet, serta membuat pembayaran campuran (tunai + QRIS) tetap cepat dijalankan di layar HP.",
+      result:
+        "Aplikasi sudah live dengan modul kasir, stok, shift, dan laporan.",
+      architecture:
+        "Aplikasi Android native (Kotlin) dengan penyimpanan lokal di perangkat (offline-first); laporan PDF dibuat langsung dari aplikasi.",
+    },
+  },
+];
+
+// Kartu ringkas di bawah grid project (tanpa modal case study).
+export const EXTRA_PROJECTS = [
+  {
+    id: "rddev",
+    title: "RdDev — Digital Solutions",
+    status: null, // status belum dikonfirmasi, lihat TODO-KONTEN.md
+    description:
+      "Inisiatif pengembangan solusi digital yang mencakup website, aplikasi, dan teknologi berbasis kebutuhan pengguna.",
+  },
+  {
+    id: "data-ai",
+    title: "Data Analytics & AI Projects",
+    status: "EXPERIMENT",
+    description: "Eksplorasi pengolahan data, analisis data, NLP, Machine Learning, dan pemanfaatan AI.",
+    relatedProjectId: "elden-sentiment",
   },
 ];
 
@@ -200,8 +358,7 @@ export const PROJECTS = [
     title: "BERT Sentiment Analysis",
     category: "Machine Learning / NLP",
     status: "EXPERIMENT",
-    image:
-      "https://static.prod-images.emergentagent.com/jobs/f57255ce-82a0-495f-ac4b-6475d38c7d9b/images/42116c7cf7002e639997253a01f12e722f90fdb038b712a86fe83ba12f2fa900.jpeg",
+    image: bertImage,
     description:
       "Sentiment analysis system for Steam reviews using BERT with comparison against traditional machine learning approaches.",
     tech: ["Python", "BERT", "PyTorch", "Transformers", "Scikit-learn", "Pandas"],
@@ -331,26 +488,67 @@ export const CURRENTLY_BUILDING = [
   { label: "Learning", value: "Modern React Architecture", accent: "indigo" },
 ];
 
-// Experience — placeholder yang mudah diedit. Jangan mengarang perusahaan/tanggal.
+// Experience — data asli. `period: null` = belum diisi (tidak ditampilkan, lihat TODO-KONTEN.md).
 export const EXPERIENCE = [
   {
-    period: "Placeholder — edit period",
-    role: "Teacher / Informatics Educator",
-    org: "Placeholder — institution",
-    desc: "Mengajar Informatika dan Pemrograman Berorientasi Objek.",
-  },
-  {
-    period: "Placeholder — edit period",
-    role: "Web Developer",
-    org: "Placeholder — organization",
-    desc: "Membangun website dan sistem berbasis Laravel.",
-  },
-  {
-    period: "Placeholder — edit period",
-    role: "Freelance / Digital Projects",
-    org: "Independent",
+    period: "Sep 2022 – sekarang",
+    role: "Founder & Developer",
+    org: "RdDev",
     desc: "Mengerjakan berbagai project web, data, automation, dan digital products.",
+    points: [
+      "Website dan application development",
+      "Data analysis dan data processing",
+      "Natural Language Processing (NLP)",
+      "Machine Learning",
+      "Excel VBA",
+      "Pengembangan produk dan solusi digital",
+    ],
   },
+  {
+    period: "Jun 2025 – sekarang",
+    role: "Guru Informatika",
+    org: "MA Plus Al-Furqon",
+    desc: "Mengajar mata pelajaran Informatika serta mengembangkan pemahaman teknologi dan kompetensi digital siswa.",
+  },
+  {
+    period: "Jun 2026 – sekarang",
+    role: "Guru Pemrograman Berorientasi Objek",
+    org: "SMKS Al-Falah Nagreg",
+    desc: "Mengajar konsep Object-Oriented Programming lewat praktik pemrograman dan pengembangan perangkat lunak.",
+  },
+  {
+    period: null,
+    role: "Digital Marketing Training Instructor",
+    org: "BBPVP Bandung · PKBM Al-Furqon",
+    desc: "Mengampu pelatihan Pemasaran Digital Pemula: strategi promosi, pemasaran digital, dan evaluasi.",
+  },
+];
+
+export const EDUCATION = {
+  degree: "Bachelor of Informatics Engineering (S.Kom.)",
+  major: "S1 Teknik Informatika",
+  institution: null, // belum diisi, lihat TODO-KONTEN.md
+  gpa: "3.31 / 4.00",
+  graduated: "29 November 2025",
+};
+
+// Nama sertifikasi saja — tanpa nomor, tanggal, atau tautan verifikasi.
+export const CERTIFICATIONS = [
+  "Junior Network Administrator — BNSP",
+  "Python Certified Associate Programmer (PCAP)",
+  "Cisco CCNAv7: Introduction to Networks",
+  "Cisco Switching, Routing, and Wireless Essentials",
+  "CyberOps Associate",
+  "Oracle Java Fundamentals",
+  "Oracle Database Design",
+  "Oracle SQL",
+  "NDG Linux Essentials",
+  "RapidMiner Data Engineering Professional",
+  "Oracle Big Data",
+  "Dicoding Cloud Practitioner",
+  "IT Essentials",
+  "Kominfo Digital Entrepreneurship",
+  "Kominfo x HelloMotion 2D Animation",
 ];
 
 export const TEACHING = [
@@ -369,8 +567,9 @@ export const CONTACT = {
 };
 
 export const STATUS_STYLES = {
-  BUILDING: "text-amber-300 border-amber-400/30 bg-amber-400/10",
-  "COMING SOON": "text-sky-300 border-sky-400/30 bg-sky-400/10",
-  LIVE: "text-emerald-300 border-emerald-400/30 bg-emerald-400/10",
-  EXPERIMENT: "text-violet-300 border-violet-400/30 bg-violet-400/10",
+  LIVE: "bg-[#DCEBD6] text-[#2F5A36]",
+  BUILDING: "bg-[#F4E3B5] text-[#7A4520]",
+  EXPERIMENT: "bg-[#E3E0F0] text-[#474075]",
+  "COMING SOON": "bg-[#E9E1D0] text-[#4A564C]",
+  NEW: "bg-[#DCEBD6] text-[#2F5A36]",
 };
