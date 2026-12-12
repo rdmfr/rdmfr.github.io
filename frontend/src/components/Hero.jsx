@@ -71,7 +71,7 @@ export const Hero = () => {
               alt={`Foto ${IDENTITY.name}`}
               width="896"
               height="896"
-              fetchpriority="high"
+              fetchPriority="high"
               className="block aspect-[4/5] w-full rounded-[28px] bg-[#D3D6C3] object-cover"
             />
             <img

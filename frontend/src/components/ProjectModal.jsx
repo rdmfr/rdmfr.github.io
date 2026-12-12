@@ -87,7 +87,7 @@ export const ProjectModal = ({ project, onClose }) => {
               <X className="h-4 w-4" />
             </button>
 
-            <div className="relative aspect-[16/9] overflow-hidden bg-sand">
+            <div className={`relative overflow-hidden bg-sand ${project.id === "alfalah" ? "aspect-[9/4]" : "aspect-[16/9]"}`}>
               <img
                 src={project.image}
                 alt={project.imageAlt || `Tampilan ${project.title}`}
@@ -166,7 +166,7 @@ export const ProjectModal = ({ project, onClose }) => {
                           alt={g.alt}
                           loading="lazy"
                           decoding="async"
-                          className={`block w-full rounded-xl border border-sand-line ${g.portrait ? "mx-auto max-w-[220px] border-[5px] border-ink" : ""}`}
+                          className={`block w-full rounded-xl ${g.portrait ? "mx-auto max-w-[220px] border-[5px] border-ink" : "border border-sand-line"}`}
                         />
                         <figcaption className="mt-1.5 text-center text-xs text-ink-muted">{g.caption}</figcaption>
                       </figure>

@@ -1,10 +1,12 @@
-import React, { useState, useCallback } from "react";
+import React, { useState, useCallback, lazy, Suspense } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { SectionHeading, Reveal, Container, StatusBadge, Chips, TagList } from "./Primitives";
-import { ProjectModal } from "./ProjectModal";
 import { PROJECTS, FEATURED_NEW, EXTRA_PROJECTS, SECTIONS } from "../data/portfolio";
 
 const ALL = [...FEATURED_NEW, ...PROJECTS];
+
+// Modal (beserta recharts) dimuat terpisah, baru saat project pertama dibuka.
+const ProjectModal = lazy(() => import("./ProjectModal").then((m) => ({ default: m.ProjectModal })));
 
 // Tombol judul yang "meregang" menutupi seluruh kartu (kartu bisa diklik tanpa nested button).
 const CardTitleButton = ({ project, onOpen, className = "" }) => (
@@ -38,7 +40,7 @@ const BrowserFrame = ({ src, alt, caption }) => (
 );
 
 const AlfalahCard = ({ p, onOpen }) => (
-  <article id={`project-${p.id}`} className="group relative mt-10 flex flex-wrap items-center gap-9 rounded-3xl border border-sand-line bg-paper p-5 transition-colors hover:border-olive sm:p-6">
+  <article id={`project-${p.id}`} className="group relative mt-10 scroll-mt-24 flex flex-wrap items-center gap-9 rounded-3xl border border-sand-line bg-paper p-5 transition-colors hover:border-olive sm:p-6">
     <div className="min-w-0 flex-[999_1_540px]">
       <BrowserFrame src={p.image} alt={p.imageAlt} caption={p.imageCaption} />
     </div>
@@ -59,7 +61,7 @@ const AlfalahCard = ({ p, onOpen }) => (
 );
 
 const AtapCard = ({ p, onOpen }) => (
-  <article id={`project-${p.id}`} className="group relative mt-6 flex flex-wrap-reverse items-center gap-9 rounded-3xl border border-sand-line bg-paper p-5 transition-colors hover:border-olive sm:p-6">
+  <article id={`project-${p.id}`} className="group relative mt-6 scroll-mt-24 flex flex-wrap-reverse items-center gap-9 rounded-3xl border border-sand-line bg-paper p-5 transition-colors hover:border-olive sm:p-6">
     <div className="min-w-0 flex-[1_1_340px]">
       <p className="m-0 flex flex-wrap items-center gap-2.5">
         <StatusBadge status={p.status} />
@@ -106,11 +108,16 @@ const GridCard = ({ p, onOpen }) => (
 );
 
 export const Projects = () => {
-  const [selected, setSelected] = useState(null);
+  const [selected, setSelectedState] = useState(null);
+  const [modalLoaded, setModalLoaded] = useState(false);
+  const setSelected = useCallback((p) => {
+    if (p) setModalLoaded(true);
+    setSelectedState(p);
+  }, []);
   const [alfalah, atap] = FEATURED_NEW;
 
   const openById = (id) => setSelected(ALL.find((x) => x.id === id) || null);
-  const close = useCallback(() => setSelected(null), []);
+  const close = useCallback(() => setSelected(null), [setSelected]);
 
   return (
     <section id="projects" className="py-16 sm:py-20">
@@ -158,7 +165,11 @@ export const Projects = () => {
         </div>
       </Container>
 
-      <ProjectModal project={selected} onClose={close} />
+      {modalLoaded && (
+        <Suspense fallback={null}>
+          <ProjectModal project={selected} onClose={close} />
+        </Suspense>
+      )}
     </section>
   );
 };

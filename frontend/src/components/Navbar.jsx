@@ -13,12 +13,12 @@ export const Logo = ({ onClick }) => (
     onClick={onClick}
     className="flex shrink-0 items-center gap-2.5 text-ink no-underline"
     data-testid="nav-logo"
-    aria-label={`${IDENTITY.logo}, kembali ke atas`}
   >
-    <span className="flex h-[38px] w-[38px] items-center justify-center rounded-[10px] bg-olive font-display text-base font-bold text-rice">
+    <span aria-hidden="true" className="flex h-[38px] w-[38px] items-center justify-center rounded-[10px] bg-olive font-display text-base font-bold text-rice">
       Rd
     </span>
     <span className="text-[17px] font-bold tracking-[1px]">{IDENTITY.logo}</span>
+    <span className="sr-only">, kembali ke atas</span>
   </a>
 );
 
