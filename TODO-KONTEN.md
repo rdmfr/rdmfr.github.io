@@ -9,9 +9,8 @@ Data yang belum tersedia **tidak ditampilkan** di situs (nilainya `null` di `fro
 ## Website SMKS Al-Falah (setelah rilis)
 
 - [ ] Isi link live di `FEATURED_NEW[0].links.demo`. Tombol "Live Demo" muncul otomatis.
-- [ ] Ganti 5 screenshot di `frontend/src/assets/portfolio/alfalah-*.webp` dengan tangkapan versi live berisi data & foto asli sekolah. Screenshot sekarang memakai **data contoh** (label "(Demo)", "(Contoh Karya Demo)", "[Nama … — Demo]", foto stok). Itu sebabnya ada keterangan "Tampilan dengan data contoh".
+- [ ] Ganti 10 screenshot di `frontend/src/assets/portfolio/alfalah-*.webp` (termasuk 2 dari dashboard CMS) dengan tangkapan versi live berisi data & foto asli sekolah. Screenshot sekarang memakai **data contoh** (label "(Demo)", "(Contoh Karya Demo)", "[Nama … — Demo]", foto stok). Itu sebabnya ada keterangan "Tampilan dengan data contoh".
 - [ ] Hapus `imageCaption` dan `galleryNote` di data Al-Falah setelah screenshot diganti.
-- [ ] Screenshot **dashboard CMS** belum ada: `dev.db` lokal sudah berisi akun admin, sedangkan saya tidak punya kredensialnya (form aktivasi superadmin tidak muncul). Ambil manual lalu tambahkan ke `gallery`.
 - [ ] Perbarui `caseStudy.result` (sekarang: "Desain sudah disetujui (ACC) pihak sekolah dan website sedang disiapkan untuk rilis.") dengan hasil setelah rilis.
 - [ ] Ubah `status` dari `NEW` dan hapus `statusNote: "Akan rilis"`, juga label hero "Akan rilis: Website SMKS Al-Falah" di `frontend/src/components/Hero.jsx`.
 

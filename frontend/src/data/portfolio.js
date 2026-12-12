@@ -10,6 +10,11 @@ import alfalahMobile from "../assets/portfolio/alfalah-mobile.webp";
 import alfalahJurusan from "../assets/portfolio/alfalah-jurusan.webp";
 import alfalahPortfolio from "../assets/portfolio/alfalah-portfolio.webp";
 import alfalahStruktur from "../assets/portfolio/alfalah-struktur.webp";
+import alfalahCmsDashboard from "../assets/portfolio/alfalah-cms-dashboard.webp";
+import alfalahCmsStruktur from "../assets/portfolio/alfalah-cms-struktur.webp";
+import alfalahProfil from "../assets/portfolio/alfalah-profil.webp";
+import alfalahGuruStaf from "../assets/portfolio/alfalah-guru-staf.webp";
+import alfalahFasilitas from "../assets/portfolio/alfalah-fasilitas.webp";
 import atapBeranda from "../assets/portfolio/atap-beranda.webp";
 import atapKenalan from "../assets/portfolio/atap-kenalan.webp";
 import atapLaporan from "../assets/portfolio/atap-laporan.webp";
@@ -186,13 +191,18 @@ export const FEATURED_NEW = [
     // Belum live: tombol "Lihat website" disembunyikan sampai ada link (lihat TODO-KONTEN.md).
     links: { project: null, source: null, demo: null },
     gallery: [
+      { src: alfalahCmsDashboard, alt: "Dashboard CMS SMKS Al-Falah: ringkasan jumlah guru, portfolio, kegiatan, dan kelengkapan identitas sekolah", caption: "CMS: dashboard admin" },
       { src: alfalahHome, alt: "Beranda Website SMKS Al-Falah, desktop", caption: "Beranda (desktop)" },
       { src: alfalahMobile, alt: "Beranda Website SMKS Al-Falah di layar HP", caption: "Beranda (HP)", portrait: true },
       { src: alfalahJurusan, alt: "Halaman program keahlian DKV dan PPLG", caption: "Halaman jurusan" },
       { src: alfalahPortfolio, alt: "Halaman portfolio siswa dengan filter jurusan, kategori, dan tahun", caption: "Portfolio siswa" },
       { src: alfalahStruktur, alt: "Bagan struktur organisasi sekolah yang disusun dinamis dari CMS", caption: "Struktur organisasi" },
+      { src: alfalahProfil, alt: "Halaman profil sekolah SMKS Al-Falah", caption: "Profil sekolah" },
+      { src: alfalahGuruStaf, alt: "Direktori guru dan tenaga kependidikan dengan filter jabatan dan pencarian", caption: "Direktori guru & staf" },
+      { src: alfalahFasilitas, alt: "Halaman fasilitas sekolah: studio DKV, laboratorium PPLG, dan ruang kolaborasi", caption: "Fasilitas" },
+      { src: alfalahCmsStruktur, alt: "Halaman CMS untuk mengatur relasi atasan-bawahan struktur organisasi dengan pratinjau bagan", caption: "CMS: struktur organisasi" },
     ],
-    galleryNote: "Semua tangkapan layar memakai data contoh, bukan data dan foto asli sekolah.",
+    galleryNote: "Semua tangkapan layar (situs publik dan dashboard CMS) memakai data contoh, bukan data dan foto asli sekolah.",
     caseStudy: {
       problem:
         "Sekolah butuh identitas digital resmi yang bisa diperbarui sendiri, mulai dari profil, jurusan DKV & PPLG, karya siswa, guru, struktur organisasi, berita, sampai akses PPDB, tanpa harus mengubah kode setiap ada informasi baru.",
