@@ -1,19 +1,33 @@
 import React, { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, ArrowUpRight } from "lucide-react";
-import { IDENTITY, NAV_LINKS } from "../data/portfolio";
+import { Menu, X } from "lucide-react";
+import { IDENTITY, NAV_LINKS, waLink } from "../data/portfolio";
 
 const scrollTo = (id) => {
   const el = document.getElementById(id);
   if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
 };
 
+export const Logo = ({ onClick }) => (
+  <a
+    href="#home"
+    onClick={onClick}
+    className="flex shrink-0 items-center gap-2.5 text-ink no-underline"
+    data-testid="nav-logo"
+    aria-label={`${IDENTITY.logo}, kembali ke atas`}
+  >
+    <span className="flex h-[38px] w-[38px] items-center justify-center rounded-[10px] bg-olive font-display text-base font-bold text-rice">
+      Rd
+    </span>
+    <span className="text-[17px] font-bold tracking-[1px]">{IDENTITY.logo}</span>
+  </a>
+);
+
 export const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    const onScroll = () => setScrolled(window.scrollY > 12);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -21,109 +35,96 @@ export const Navbar = () => {
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
+    const onKey = (e) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
   }, [open]);
 
-  const go = (id) => {
+  const go = (id) => (e) => {
+    e.preventDefault();
     setOpen(false);
-    setTimeout(() => scrollTo(id), open ? 260 : 0);
+    scrollTo(id);
   };
 
   return (
-    <>
-      <motion.header
-        initial={{ y: -80, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-        className={`fixed inset-x-0 top-0 z-50 transition-[background-color,border-color,box-shadow] duration-300 ${
-          scrolled ? "glass border-b border-white/[0.08] shadow-[0_4px_30px_rgba(0,0,0,0.5)]" : "border-b border-transparent"
-        }`}
-        data-testid="navbar"
-      >
-        <nav className="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
-          <button
-            onClick={() => go("home")}
-            className="group flex items-center gap-2 font-mono text-lg font-bold tracking-tight text-white"
-            data-testid="nav-logo"
-          >
-            <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-70" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
-            </span>
-            {IDENTITY.logo}
-          </button>
+    <header
+      className={`fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow] duration-300 ${
+        scrolled || open ? "bg-rice/95 shadow-[0_1px_0_#DADCCB] backdrop-blur" : "bg-rice"
+      }`}
+      data-testid="navbar"
+    >
+      <nav className="mx-auto flex max-w-[1200px] items-center justify-between gap-4 px-5 py-4 sm:px-6 lg:py-[18px]" aria-label="Navigasi utama">
+        <Logo onClick={go("home")} />
 
-          <div className="hidden items-center gap-1 md:flex">
-            {NAV_LINKS.map((l) => (
-              <button
-                key={l.id}
-                onClick={() => go(l.id)}
-                className="group relative rounded-full px-4 py-2 text-sm text-zinc-400 transition-colors duration-200 hover:text-white"
+        <ul className="m-0 hidden list-none items-center gap-5 p-0 lg:flex">
+          {NAV_LINKS.map((l) => (
+            <li key={l.id}>
+              <a
+                href={`#${l.id}`}
+                onClick={go(l.id)}
+                className="whitespace-nowrap text-[15px] font-medium text-olive no-underline transition-colors hover:text-turmeric-deep"
                 data-testid={`nav-link-${l.id}`}
               >
-                <span className="mr-1 font-mono text-[10px] text-indigo-400/70">{l.index}</span>
                 {l.label}
-              </button>
-            ))}
-          </div>
+              </a>
+            </li>
+          ))}
+        </ul>
 
-          <div className="hidden md:block">
-            <button
-              onClick={() => go("contact")}
-              className="group inline-flex items-center gap-1.5 rounded-full border border-indigo-500/40 bg-indigo-500/10 px-4 py-2 text-sm font-medium text-indigo-200 transition-colors duration-200 hover:border-indigo-400 hover:bg-indigo-500/20 hover:text-white"
-              data-testid="nav-hire-btn"
-            >
-              Let's Work Together
-              <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-            </button>
-          </div>
+        <a
+          href={waLink()}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="hidden whitespace-nowrap rounded-full bg-olive px-5 py-[11px] text-[15px] font-semibold text-rice no-underline transition-colors hover:bg-[#344A37] lg:inline-block"
+          data-testid="nav-hire-btn"
+        >
+          Let's Work Together
+        </a>
 
-          <button
-            onClick={() => setOpen((o) => !o)}
-            className="rounded-lg border border-white/10 p-2 text-white md:hidden"
-            aria-label={open ? "Close menu" : "Open menu"}
-            data-testid="nav-mobile-toggle"
-          >
-            {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-          </button>
-        </nav>
-      </motion.header>
+        <button
+          type="button"
+          onClick={() => setOpen((o) => !o)}
+          className="flex h-11 w-11 items-center justify-center rounded-xl border border-sand-line bg-paper text-ink lg:hidden"
+          aria-label={open ? "Tutup menu" : "Buka menu"}
+          aria-expanded={open}
+          aria-controls="mobile-menu"
+          data-testid="nav-mobile-toggle"
+        >
+          {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+        </button>
+      </nav>
 
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.25 }}
-            className="fixed inset-0 z-40 flex flex-col justify-center px-6 md:hidden glass"
-            data-testid="nav-mobile-drawer"
-          >
-            <div className="flex flex-col gap-2">
-              {NAV_LINKS.map((l, i) => (
-                <motion.button
-                  key={l.id}
-                  initial={{ opacity: 0, x: -20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: 0.06 * i }}
-                  onClick={() => go(l.id)}
-                  className="flex items-baseline gap-3 border-b border-white/[0.06] py-4 text-left text-3xl font-semibold tracking-tight text-white"
+      {open && (
+        <div
+          id="mobile-menu"
+          className="fixed inset-x-0 bottom-0 top-[76px] z-40 overflow-y-auto bg-rice px-5 pb-10 lg:hidden"
+          data-testid="nav-mobile-drawer"
+        >
+          <ul className="m-0 list-none p-0">
+            {NAV_LINKS.map((l) => (
+              <li key={l.id}>
+                <a
+                  href={`#${l.id}`}
+                  onClick={go(l.id)}
+                  className="block border-b border-sand-line py-4 font-display text-[28px] font-bold text-ink no-underline"
                   data-testid={`nav-mobile-link-${l.id}`}
                 >
-                  <span className="font-mono text-sm text-indigo-400">{l.index}</span>
                   {l.label}
-                </motion.button>
-              ))}
-              <button
-                onClick={() => go("contact")}
-                className="mt-6 rounded-full border border-indigo-500/40 bg-indigo-500/10 px-5 py-3 text-base font-medium text-indigo-200"
-                data-testid="nav-mobile-hire-btn"
-              >
-                Let's Work Together
-              </button>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </>
+                </a>
+              </li>
+            ))}
+          </ul>
+          <a
+            href={waLink()}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-6 block rounded-xl bg-olive px-5 py-4 text-center text-base font-semibold text-rice no-underline"
+            data-testid="nav-mobile-hire-btn"
+          >
+            Let's Work Together
+          </a>
+        </div>
+      )}
+    </header>
   );
 };

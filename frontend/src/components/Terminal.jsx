@@ -20,7 +20,7 @@ const COMMANDS = {
     "  clear      → bersihkan terminal",
   ],
   about: () => [
-    `${IDENTITY.name}`,
+    `${IDENTITY.fullName}`,
     `${IDENTITY.role}`,
     IDENTITY.positioning,
   ],
@@ -32,15 +32,17 @@ const COMMANDS = {
   ],
   projects: () => {
     scrollTo("projects");
-    return ["Membuka Featured Projects...", "→ OmniPOS ERP, BERT, Moment, SkolaOne, Sekolah, RdCloth"];
+    return ["Membuka Featured Projects...", "→ Website SMKS Al-Falah, Atap, OmniPOS ERP, Moment, SkolaOne, Website Sekolah, BERT, RdCloth"];
   },
   contact: () => {
     scrollTo("contact");
     return ["Membuka contact section...", `email: ${SOCIALS.email}`];
   },
   social: () => [
-    `github  : ${SOCIALS.github}`,
-    `email   : ${SOCIALS.email}`,
+    `github   : ${SOCIALS.github}`,
+    `linkedin : ${SOCIALS.linkedin}`,
+    `whatsapp : wa.me/${SOCIALS.whatsapp}`,
+    `email    : ${SOCIALS.email}`,
   ],
 };
 
@@ -101,43 +103,43 @@ export const Terminal = () => {
 
   return (
     <div
-      className="w-full rounded-xl border border-white/10 bg-[#07090e] font-mono text-xs shadow-2xl sm:text-sm"
+      className="w-full max-w-[560px] overflow-hidden rounded-2xl bg-ink font-mono text-[13px] text-sand sm:text-sm"
       onClick={() => inputRef.current?.focus()}
       data-testid="hero-terminal"
     >
-      <div className="flex items-center gap-2 border-b border-white/10 px-4 py-3">
-        <span className="h-3 w-3 rounded-full bg-[#ff5f57]" />
-        <span className="h-3 w-3 rounded-full bg-[#febc2e]" />
-        <span className="h-3 w-3 rounded-full bg-[#28c840]" />
-        <span className="ml-2 text-[11px] text-zinc-500">rdmfr@portfolio: ~/terminal.sh</span>
+      <div className="flex items-center gap-1.5 bg-[#2A372D] px-3.5 py-2.5">
+        <span className="h-2.5 w-2.5 rounded-full bg-[#D08A6A]" aria-hidden="true" />
+        <span className="h-2.5 w-2.5 rounded-full bg-[#D9B86A]" aria-hidden="true" />
+        <span className="h-2.5 w-2.5 rounded-full bg-olive-light" aria-hidden="true" />
+        <span className="ml-2 truncate text-xs text-[#A9B5A6]">rdmfr@portfolio: ~/terminal.sh</span>
         <button
+          type="button"
           onClick={(e) => { e.stopPropagation(); copyEmail(); }}
-          className="ml-auto rounded border border-white/10 px-2 py-0.5 text-[10px] text-zinc-400 transition-colors hover:border-indigo-400/50 hover:text-indigo-300"
+          className="ml-auto shrink-0 whitespace-nowrap rounded-md border border-[#5B6A5D] px-2 py-0.5 text-xs text-turmeric-light transition-colors hover:border-turmeric-light"
           data-testid="terminal-copy-email"
         >
           copy email
         </button>
       </div>
-      <div ref={bodyRef} className="h-[300px] overflow-y-auto p-4 leading-relaxed sm:h-[340px]">
+      <div ref={bodyRef} className="h-[200px] overflow-y-auto px-4 py-3.5 leading-[1.7] sm:h-[220px]" role="log" aria-live="polite">
         {lines.map((l, i) => (
           <div key={i} className="whitespace-pre-wrap break-words">
             {l.type === "cmd" && (
-              <span><span className="text-emerald-400">➜</span> <span className="text-cyan-400">~</span> <span className="text-zinc-200">{l.text}</span></span>
+              <span><span className="text-olive-light">➜ ~</span> <span className="text-rice">{l.text}</span></span>
             )}
-            {l.type === "out" && <span className="text-zinc-400">{l.text}</span>}
-            {l.type === "sys" && <span className="text-indigo-300/80">{l.text}</span>}
-            {l.type === "err" && <span className="text-rose-400">{l.text}</span>}
+            {l.type === "out" && <span className="text-sand">{l.text}</span>}
+            {l.type === "sys" && <span className={i === 0 ? "text-turmeric-light" : "text-sand"}>{l.text}</span>}
+            {l.type === "err" && <span className="text-[#E8A48A]">{l.text}</span>}
           </div>
         ))}
         <div className="flex items-center">
-          <span className="text-emerald-400">➜</span>
-          <span className="mx-1 text-cyan-400">~</span>
+          <span className="mr-2 text-olive-light">➜ ~</span>
           <input
             ref={inputRef}
             value={input}
             onChange={(e) => setInput(e.target.value)}
             onKeyDown={onKey}
-            className="flex-1 bg-transparent text-zinc-100 caret-indigo-400 outline-none"
+            className="min-w-0 flex-1 bg-transparent text-rice caret-turmeric-light outline-none placeholder:text-[#8E9A8C]"
             placeholder="type 'help'"
             aria-label="Terminal input"
             spellCheck={false}

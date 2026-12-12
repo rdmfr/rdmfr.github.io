@@ -1,42 +1,46 @@
 import React from "react";
-import { SectionHeading } from "./Primitives";
-import { TEACHING } from "../data/portfolio";
-import { GraduationCap } from "lucide-react";
+import { SectionHeading, Reveal, Container } from "./Primitives";
+import { TEACHING, SECTIONS } from "../data/portfolio";
+import bbpvpPhoto from "../assets/portfolio/bbpvp.webp";
 
 export const Teaching = () => {
   return (
-    <section className="mx-auto max-w-7xl px-4 py-24 sm:px-6 sm:py-32 lg:px-8">
-      <div className="rounded-3xl border border-violet-500/15 bg-gradient-to-b from-violet-500/[0.06] to-transparent p-6 sm:p-10 lg:p-14">
-        <SectionHeading index="06" kicker="TEACHING & SHARING" title="Teaching & Sharing" />
+    <section id="teaching" className="py-16 sm:py-20">
+      <Container>
+        <Reveal className="flex flex-wrap overflow-hidden rounded-[28px] bg-olive text-rice">
+          <figure className="relative m-0 min-w-0 flex-[999_1_560px]">
+            <img
+              src={bbpvpPhoto}
+              alt="Foto bersama peserta Pelatihan Digital Marketing Dasar di BBPVP Bandung"
+              width="1600"
+              height="900"
+              loading="lazy"
+              decoding="async"
+              className="block h-full min-h-[260px] w-full object-cover sm:min-h-[320px]"
+            />
+            <figcaption className="absolute bottom-4 left-4 right-4 w-fit rounded-[10px] bg-[rgba(31,42,34,0.85)] px-3 py-2 text-[13px] text-rice">
+              Pelatihan Digital Marketing Dasar · BBPVP Bandung
+            </figcaption>
+          </figure>
 
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
-          <div className="lg:col-span-5">
-            <div className="inline-flex rounded-2xl border border-violet-400/20 bg-violet-500/10 p-4">
-              <GraduationCap className="h-8 w-8 text-violet-300" />
-            </div>
-            <p className="mt-5 text-base leading-relaxed text-zinc-300 sm:text-lg">
+          <div className="min-w-0 flex-[1_1_360px] px-6 py-9 sm:px-9 sm:py-10">
+            <SectionHeading section={SECTIONS.teaching} title="Teaching & Sharing" tone="dark" />
+            <p className="m-0 mt-3 text-[#DCE3D8]">
               Selain menjadi developer, saya juga mengajar Informatika dan Pemrograman
               Berorientasi Objek, berbagi pengetahuan tentang fondasi dan praktik pengembangan
               perangkat lunak.
             </p>
-          </div>
-
-          <div className="lg:col-span-7">
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <ul className="m-0 mt-[18px] flex list-none flex-col gap-2.5 p-0">
               {TEACHING.map((t, i) => (
-                <div
-                  key={t.title}
-                  className="rounded-xl border border-white/[0.07] bg-white/[0.02] p-4 transition-colors duration-200 hover:border-violet-400/30"
-                  data-testid={`teaching-${i}`}
-                >
-                  <div className="font-mono text-sm font-semibold text-violet-200">{t.title}</div>
-                  <div className="mt-1.5 text-xs leading-snug text-zinc-400">{t.desc}</div>
-                </div>
+                <li key={t.title} className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5" data-testid={`teaching-${i}`}>
+                  <span className="min-w-[130px] font-bold text-[#FFF8EE]">{t.title}</span>
+                  <span className="text-sm text-[#CFDACB]">{t.desc}</span>
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
-        </div>
-      </div>
+        </Reveal>
+      </Container>
     </section>
   );
 };
