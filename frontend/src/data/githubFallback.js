@@ -13,7 +13,7 @@ export const GITHUB_FALLBACK = {
   "repos": [
     {
       "name": "atap",
-      "description": null,
+      "description": "ATAP: aplikasi kasir & stok Android untuk usaha kecil.",
       "html_url": "https://github.com/rdmfr/atap",
       "language": "HTML",
       "stars": 0,
@@ -49,7 +49,7 @@ export const GITHUB_FALLBACK = {
     },
     {
       "name": "RdMarket",
-      "description": null,
+      "description": "RdMarket Intelligence: monitoring & analisis statistik kurs USD/IDR (Go Fiber, Vue 3, forecasting Python).",
       "html_url": "https://github.com/rdmfr/RdMarket",
       "language": "Go",
       "stars": 0,
@@ -58,7 +58,7 @@ export const GITHUB_FALLBACK = {
     },
     {
       "name": "rdmfr",
-      "description": null,
+      "description": "Profil GitHub M. Fadhilatur Ramadhan: web development, data, dan machine learning.",
       "html_url": "https://github.com/rdmfr/rdmfr",
       "language": null,
       "stars": 0,
@@ -66,4 +66,12 @@ export const GITHUB_FALLBACK = {
       "pushed_at": "2026-09-29T15:05:10Z"
     }
   ]
+};
+
+// Deskripsi pengganti untuk repo yang di GitHub masih kosong ("No description provided").
+// Dipakai juga untuk data live. Hapus entri bila deskripsi sudah diisi langsung di GitHub.
+export const REPO_DESCRIPTIONS = {
+  atap: "ATAP: aplikasi kasir & stok Android untuk usaha kecil.",
+  RdMarket: "RdMarket Intelligence: monitoring & analisis statistik kurs USD/IDR (Go Fiber, Vue 3, forecasting Python).",
+  rdmfr: "Profil GitHub M. Fadhilatur Ramadhan: web development, data, dan machine learning.",
 };

@@ -1,7 +1,7 @@
 import React, { useState, useCallback, lazy, Suspense } from "react";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, MessageCircle } from "lucide-react";
 import { SectionHeading, Reveal, Container, StatusBadge, Chips, TagList } from "./Primitives";
-import { PROJECTS, FEATURED_NEW, EXTRA_PROJECTS, SECTIONS } from "../data/portfolio";
+import { PROJECTS, FEATURED_NEW, EXTRA_PROJECTS, SECTIONS, waLink } from "../data/portfolio";
 
 const ALL = [...FEATURED_NEW, ...PROJECTS];
 
@@ -48,7 +48,7 @@ const AlfalahCard = ({ p, onOpen }) => (
       <p className="m-0 flex flex-wrap items-center gap-x-2.5 gap-y-1">
         <StatusBadge status={p.status} />
         <span className="text-[13px] font-bold text-olive">{p.category}</span>
-        <span className="text-[13px] font-semibold text-turmeric-deep">· {p.statusNote}</span>
+        {p.statusNote && <span className="text-[13px] font-semibold text-turmeric-deep">· {p.statusNote}</span>}
       </p>
       <h3 className="m-0 mt-2.5 font-display text-[26px] font-bold leading-tight sm:text-[28px]">
         <CardTitleButton project={p} onOpen={onOpen} />
@@ -63,16 +63,31 @@ const AlfalahCard = ({ p, onOpen }) => (
 const AtapCard = ({ p, onOpen }) => (
   <article id={`project-${p.id}`} className="group relative mt-6 scroll-mt-24 flex flex-wrap-reverse items-center gap-9 rounded-3xl border border-sand-line bg-paper p-5 transition-colors hover:border-olive sm:p-6">
     <div className="min-w-0 flex-[1_1_340px]">
-      <p className="m-0 flex flex-wrap items-center gap-2.5">
+      <p className="m-0 flex flex-wrap items-center gap-x-2.5 gap-y-1">
         <StatusBadge status={p.status} />
         <span className="text-[13px] font-bold text-olive">{p.category}</span>
+        {p.statusNote && <span className="text-[13px] font-semibold text-turmeric-deep">· {p.statusNote}</span>}
       </p>
       <h3 className="m-0 mt-2.5 font-display text-[26px] font-bold leading-tight sm:text-[28px]">
         <CardTitleButton project={p} onOpen={onOpen} />
       </h3>
       <p className="m-0 mt-2.5 text-ink-soft">{p.description}</p>
       <Chips items={p.tech} className="mt-3.5" />
-      <CaseStudyHint />
+      <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-3">
+        {p.cta && (
+          <a
+            href={waLink(p.cta.text)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="relative z-10 inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-olive px-4 py-2 text-sm font-semibold text-rice no-underline transition-colors hover:bg-[#344A37]"
+            data-testid="atap-cta"
+          >
+            <MessageCircle className="h-4 w-4" aria-hidden="true" />
+            {p.cta.label}
+          </a>
+        )}
+        <CaseStudyHint />
+      </div>
     </div>
     <div className="flex min-w-0 flex-[999_1_540px] items-end gap-3.5">
       <img src={p.posters[0].src} alt={p.posters[0].alt} width="800" height="1000" loading="lazy" decoding="async" className="block w-full min-w-0 flex-1 rounded-2xl" />

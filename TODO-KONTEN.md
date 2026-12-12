@@ -2,14 +2,9 @@
 
 Data yang belum tersedia **tidak ditampilkan** di situs (nilainya `null` di `frontend/src/data/portfolio.js`). Isi di file itu, lalu build ulang.
 
-## Wajib diisi
+## Atap (setelah rilis)
 
-| # | Bagian | Yang dibutuhkan | Di mana mengisinya |
-|---|---|---|---|
-| 1 | Experience: Digital Marketing Training Instructor | Periode pelatihan (BBPVP Bandung, PKBM Al-Furqon) | `EXPERIENCE[3].period` |
-| 2 | Education | Nama kampus | `EDUCATION.institution` |
-| 3 | Project RdDev | Status (LIVE / BUILDING / …), saat ini tanpa badge | `EXTRA_PROJECTS[0].status` |
-| 4 | Atap | Angka hasil (jumlah toko/pengguna/transaksi) bila ada, dan link unduh (Play Store/APK) bila ada | `FEATURED_NEW[1].caseStudy.result`, `FEATURED_NEW[1].links.demo` |
+- [ ] Saat ini berstatus `NEW` + "Siap demo · bisa take over", dengan tombol WhatsApp "Minta demo / info take over". Setelah rilis: ubah `status` ke `LIVE`, isi link unduh di `FEATURED_NEW[1].links.demo`, dan perbarui `caseStudy.result` (angka toko/pengguna/transaksi bila ada).
 
 ## Website SMKS Al-Falah (setelah rilis)
 
@@ -22,7 +17,7 @@ Data yang belum tersedia **tidak ditampilkan** di situs (nilainya `null` di `fro
 
 ## GitHub
 
-- [ ] Tambahkan deskripsi repo langsung di GitHub (sekarang tampil "No description provided."): **atap**, **RdMarket**, **rdmfr**.
+- [ ] Deskripsi repo **atap**, **RdMarket**, **rdmfr** di GitHub masih kosong. Situs sudah menampilkan deskripsi pengganti dari `REPO_DESCRIPTIONS` di `frontend/src/data/githubFallback.js`. Bila ingin, salin teks yang sama ke GitHub (repo → ⚙ About → Description), lalu entrinya boleh dihapus.
 - [ ] Sesekali perbarui snapshot cadangan `frontend/src/data/githubFallback.js` (dipakai bila GitHub API gagal/rate-limit). Snapshot saat ini: 2026-12-12.
 
 ## Perlu Anda cek (ditulis dari bahan yang ada)

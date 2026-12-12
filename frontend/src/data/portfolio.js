@@ -212,7 +212,8 @@ export const FEATURED_NEW = [
     id: "atap",
     title: "Atap: Aplikasi Kasir & Stok",
     category: "Android / POS",
-    status: "LIVE",
+    status: "NEW",
+    statusNote: "Siap demo · bisa take over",
     image: atapBeranda,
     imageAlt: "Layar beranda aplikasi kasir Atap di HP Android",
     logo: atapLogo,
@@ -223,7 +224,12 @@ export const FEATURED_NEW = [
     description:
       "Kasir Android untuk usaha kecil yang tetap jalan tanpa internet: tunai, QRIS, atau campuran; struk sesuai identitas toko; stok opname; tukar barang; laporan PDF; akun Owner, Supervisor, Kasir.",
     tech: ["Kotlin", "Android", "Offline-first"],
+    // Belum rilis publik: belum ada link unduh. CTA mengarah ke WhatsApp untuk demo / take over.
     links: { project: null, source: null, demo: null },
+    cta: {
+      label: "Minta demo / info take over",
+      text: "Halo Fadhil, saya tertarik dengan aplikasi kasir Atap. Boleh minta demo atau info take over?",
+    },
     features: [
       "Kasir & manajemen transaksi",
       "Pembayaran tunai, QRIS, dan campuran",
@@ -248,7 +254,7 @@ export const FEATURED_NEW = [
       challenges:
         "Menjaga data transaksi dan stok tetap konsisten tanpa koneksi internet, serta membuat pembayaran campuran (tunai + QRIS) tetap cepat dijalankan di layar HP.",
       result:
-        "Aplikasi sudah live dengan modul kasir, stok, shift, dan laporan.",
+        "Belum rilis publik. Modul kasir, stok, shift, dan laporan sudah berjalan; aplikasi siap didemokan dan tersedia untuk take over.",
       architecture:
         "Aplikasi Android native (Kotlin) dengan penyimpanan lokal di perangkat (offline-first); laporan PDF dibuat langsung dari aplikasi.",
     },
@@ -260,7 +266,7 @@ export const EXTRA_PROJECTS = [
   {
     id: "rddev",
     title: "RdDev — Digital Solutions",
-    status: null, // status belum dikonfirmasi, lihat TODO-KONTEN.md
+    status: "BUILDING",
     description:
       "Inisiatif pengembangan solusi digital yang mencakup website, aplikasi, dan teknologi berbasis kebutuhan pengguna.",
   },
@@ -488,7 +494,7 @@ export const CURRENTLY_BUILDING = [
   { label: "Learning", value: "Modern React Architecture", accent: "indigo" },
 ];
 
-// Experience — data asli. `period: null` = belum diisi (tidak ditampilkan, lihat TODO-KONTEN.md).
+// Experience — data asli. `period: null` = tidak ditampilkan.
 export const EXPERIENCE = [
   {
     period: "Sep 2022 – sekarang",
@@ -517,7 +523,7 @@ export const EXPERIENCE = [
     desc: "Mengajar konsep Object-Oriented Programming lewat praktik pemrograman dan pengembangan perangkat lunak.",
   },
   {
-    period: null,
+    period: "7–9 Des 2026",
     role: "Digital Marketing Training Instructor",
     org: "BBPVP Bandung · PKBM Al-Furqon",
     desc: "Mengampu pelatihan Pemasaran Digital Pemula: strategi promosi, pemasaran digital, dan evaluasi.",
@@ -527,7 +533,7 @@ export const EXPERIENCE = [
 export const EDUCATION = {
   degree: "Bachelor of Informatics Engineering (S.Kom.)",
   major: "S1 Teknik Informatika",
-  institution: null, // belum diisi, lihat TODO-KONTEN.md
+  institution: "STMIK IKMI Cirebon",
   gpa: "3.31 / 4.00",
   graduated: "29 November 2025",
 };

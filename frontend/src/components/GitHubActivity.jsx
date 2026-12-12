@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import { Loader2 } from "lucide-react";
 import { SectionHeading, Reveal } from "./Primitives";
 import { SECTIONS, SOCIALS } from "../data/portfolio";
-import { GITHUB_FALLBACK } from "../data/githubFallback";
+import { GITHUB_FALLBACK, REPO_DESCRIPTIONS } from "../data/githubFallback";
 
 const GITHUB_USERNAME = "Rdmfr";
 const CACHE_KEY = "gh-activity-v1";
@@ -113,7 +113,7 @@ export const GitHubActivity = () => {
                   data-testid={`github-repo-${i}`}
                 >
                   <p className="m-0 truncate text-[15px] font-bold">{r.name}</p>
-                  <p className="m-0 mt-0.5 line-clamp-2 text-[13px] text-ink-soft">{r.description || "No description provided."}</p>
+                  <p className="m-0 mt-0.5 line-clamp-2 text-[13px] text-ink-soft">{r.description || REPO_DESCRIPTIONS[r.name] || "No description provided."}</p>
                   <p className="m-0 mt-1.5 text-xs text-ink-muted">
                     {[r.language, r.stars ? `★ ${r.stars}` : null, timeAgo(r.pushed_at)].filter(Boolean).join(", ")}
                   </p>

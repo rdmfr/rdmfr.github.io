@@ -1,8 +1,9 @@
 import React, { useEffect, useRef } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
-import { X, Github, ExternalLink, Eye } from "lucide-react";
+import { X, Github, ExternalLink, Eye, MessageCircle } from "lucide-react";
 import { BarChart, Bar, XAxis, YAxis, ResponsiveContainer, Cell, Tooltip } from "recharts";
 import { StatusBadge, Chips } from "./Primitives";
+import { waLink } from "../data/portfolio";
 
 const CHART_COLORS = ["#3E5641", "#E0A12E", "#A65A3A"];
 
@@ -50,7 +51,7 @@ export const ProjectModal = ({ project, onClose }) => {
     };
   }, [project, onClose]);
 
-  const hasLinks = project && (project.links.project || project.links.source || project.links.demo);
+  const hasLinks = project && (project.links.project || project.links.source || project.links.demo || project.cta);
 
   return (
     <AnimatePresence>
@@ -181,6 +182,9 @@ export const ProjectModal = ({ project, onClose }) => {
                   <LinkBtn href={project.links.project} icon={Eye} testid="modal-view-project">View Project</LinkBtn>
                   <LinkBtn href={project.links.source} icon={Github} testid="modal-view-source">View Source</LinkBtn>
                   <LinkBtn href={project.links.demo} icon={ExternalLink} testid="modal-live-demo">Live Demo</LinkBtn>
+                  {project.cta && (
+                    <LinkBtn href={waLink(project.cta.text)} icon={MessageCircle} testid="modal-cta">{project.cta.label}</LinkBtn>
+                  )}
                 </div>
               )}
             </div>
