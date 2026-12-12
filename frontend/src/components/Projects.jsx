@@ -1,11 +1,14 @@
 import React, { useState, useCallback, lazy, Suspense } from "react";
 import { ArrowUpRight, MessageCircle } from "lucide-react";
-import { SectionHeading, Reveal, Container, StatusBadge, Chips, TagList } from "./Primitives";
+import { SectionHeading, Reveal, Container, StatusBadge, Chips } from "./Primitives";
 import { PROJECTS, FEATURED_NEW, EXTRA_PROJECTS, SECTIONS, waLink } from "../data/portfolio";
 
 const ALL = [...FEATURED_NEW, ...PROJECTS];
 
 // Modal (beserta recharts) dimuat terpisah, baru saat project pertama dibuka.
+// Grid bento (React Bits MagicBento) ada jauh di bawah layar pertama: dimuat sebagai chunk terpisah.
+const MagicBento = lazy(() => import("./reactbits/MagicBento"));
+
 const ProjectModal = lazy(() => import("./ProjectModal").then((m) => ({ default: m.ProjectModal })));
 
 // Tombol judul yang "meregang" menutupi seluruh kartu (kartu bisa diklik tanpa nested button).
@@ -97,29 +100,51 @@ const AtapCard = ({ p, onOpen }) => (
   </article>
 );
 
-const GridCard = ({ p, onOpen }) => (
-  <article className="group relative flex w-full flex-col overflow-hidden rounded-[20px] border border-sand-line bg-paper transition-colors hover:border-olive">
-    <div className="relative aspect-video overflow-hidden bg-sand">
+// Susunan bento 4 kolom: OmniPOS paling besar, lalu kartu lain mengisi celah.
+const SPANS = {
+  omnipos: { colSpan: 2, rowSpan: 2 },
+  sekolah: { colSpan: 2 },
+};
+
+// Gambar di panel atas, teks di bawah pada latar terang: judul tidak pernah bertumpuk dengan isi screenshot.
+const ImageCardContent = ({ p, size }) => (
+  <div className="flex h-full min-h-0 flex-col gap-3">
+    <div className="relative min-h-0 flex-1 overflow-hidden rounded-[12px] border border-sand-line bg-sand">
       <img
         src={p.image}
-        alt={`Tampilan ${p.title}`}
+        alt=""
         width="1280"
         height="632"
         loading="lazy"
         decoding="async"
-        className="h-full w-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.03] motion-reduce:transition-none"
+        className="absolute inset-0 h-full w-full object-cover object-left-top transition-transform duration-500 ease-out group-hover:scale-[1.03] motion-reduce:transition-none"
       />
-      <StatusBadge status={p.status} className="absolute right-3.5 top-3.5" />
     </div>
-    <div className="flex flex-grow flex-col gap-2 p-5">
-      <p className="m-0 text-[13px] font-bold text-olive">{p.category}</p>
-      <h3 className="m-0 font-display text-[22px] font-bold leading-tight">
-        <CardTitleButton project={p} onOpen={onOpen} />
-      </h3>
-      <p className="m-0 flex-grow text-[15px] text-ink-soft">{p.description}</p>
-      <TagList items={p.tech} className="mt-1.5" />
+    <div className="min-w-0">
+      <p className="m-0 flex flex-wrap items-center gap-x-2 gap-y-1">
+        <StatusBadge status={p.status} />
+        <span className="truncate text-xs font-bold text-olive">{p.category}</span>
+      </p>
+      <h3 className={`m-0 mt-1.5 font-display font-bold leading-tight text-ink ${size === "big" ? "text-[26px]" : "text-lg"}`}>{p.title}</h3>
+      {size !== "small" && (
+        <p className={`m-0 mt-1 text-sm leading-snug text-ink-soft ${size === "big" ? "line-clamp-2" : "line-clamp-1"}`}>{p.description}</p>
+      )}
+      {size === "big" && <p className="m-0 mt-1.5 text-xs text-ink-muted">{p.tech.join(", ")}</p>}
     </div>
-  </article>
+  </div>
+);
+
+const TextCardContent = ({ x }) => (
+  <div className="flex h-full flex-col gap-2">
+    <p className="m-0"><StatusBadge status={x.status} /></p>
+    <h3 className="m-0 mt-auto font-display text-xl font-bold leading-tight text-ink">{x.title}</h3>
+    <p className="m-0 line-clamp-3 text-sm leading-snug text-ink-soft">{x.description}</p>
+    {x.relatedProjectId && (
+      <p className="m-0 inline-flex items-center gap-1 text-sm font-bold text-olive">
+        Lihat contoh: BERT Sentiment Analysis <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+      </p>
+    )}
+  </div>
 );
 
 export const Projects = () => {
@@ -133,6 +158,26 @@ export const Projects = () => {
 
   const openById = (id) => setSelected(ALL.find((x) => x.id === id) || null);
   const close = useCallback(() => setSelected(null), [setSelected]);
+
+  const bentoItems = [
+    ...PROJECTS.map((p) => ({
+      id: p.id,
+      testId: `project-card-${p.id}`,
+      title: p.title,
+      ariaLabel: `${p.title}, buka case study`,
+      ...(SPANS[p.id] || {}),
+      onClick: () => setSelected(p),
+      content: <ImageCardContent p={p} size={SPANS[p.id]?.rowSpan === 2 ? "big" : SPANS[p.id] ? "wide" : "small"} />,
+    })),
+    ...EXTRA_PROJECTS.map((x) => ({
+      id: x.id,
+      testId: `extra-project-${x.id}`,
+      title: x.title,
+      ariaLabel: x.relatedProjectId ? `${x.title}, lihat contoh BERT Sentiment Analysis` : x.title,
+      onClick: x.relatedProjectId ? () => openById(x.relatedProjectId) : undefined,
+      content: <TextCardContent x={x} />,
+    })),
+  ];
 
   return (
     <section id="projects" className="py-16 sm:py-20">
@@ -150,34 +195,40 @@ export const Projects = () => {
           <AtapCard p={atap} onOpen={setSelected} />
         </Reveal>
 
-        <div className="mt-6 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {PROJECTS.map((p, i) => (
-            <Reveal key={p.id} delay={(i % 3) * 0.05} className="flex">
-              <GridCard p={p} onOpen={setSelected} />
-            </Reveal>
-          ))}
-        </div>
-
-        <div className="mt-5 grid grid-cols-1 gap-5 md:grid-cols-2">
-          {EXTRA_PROJECTS.map((x) => (
-            <div key={x.id} className="rounded-[20px] border border-sand-line bg-paper p-5" data-testid={`extra-project-${x.id}`}>
-              <div className="flex items-start justify-between gap-3">
-                <h3 className="m-0 font-display text-xl font-bold leading-tight">{x.title}</h3>
-                <StatusBadge status={x.status} />
-              </div>
-              <p className="m-0 mt-2 text-[15px] text-ink-soft">{x.description}</p>
-              {x.relatedProjectId && (
-                <button
-                  type="button"
-                  onClick={() => openById(x.relatedProjectId)}
-                  className="-my-3 mt-0 inline-flex items-center gap-1 py-3 text-sm font-bold text-olive underline decoration-sand-strong underline-offset-4 hover:text-turmeric-deep"
-                >
-                  Lihat contoh: BERT Sentiment Analysis
-                </button>
-              )}
-            </div>
-          ))}
-        </div>
+        <Reveal className="mt-6">
+          <Suspense fallback={<div className="min-h-[560px] sm:min-h-[800px]" aria-hidden="true" />}>
+          <MagicBento
+            items={bentoItems}
+            columns={4}
+            rowHeight={250}
+            gap={16}
+            radius={20}
+            theme="light"
+            glowColor="224, 161, 46"
+            textAutoHide={false}
+            enableSpotlight
+            spotlightRadius={320}
+            enableBorderGlow
+            enableStars
+            particleCount={18}
+            enableTilt={false}
+            enableMagnetism={false}
+            clickEffect
+            intro={false}
+            style={{
+              "--mb-surface": "#FBFBF6",
+              "--mb-edge": "rgba(32, 36, 31, 0.10)",
+              "--mb-highlight": "rgba(255, 255, 255, 0.9)",
+              "--mb-shadow": "0 18px 36px -28px rgba(32, 36, 31, 0.35)",
+              "--mb-ink": "#20241F",
+              "--mb-muted": "#4A564C",
+              "--mb-focus": "#8A5F12",
+              "--mb-glow-alpha": 0.95,
+              "--mb-spot-alpha": 0.1,
+            }}
+          />
+          </Suspense>
+        </Reveal>
       </Container>
 
       {modalLoaded && (

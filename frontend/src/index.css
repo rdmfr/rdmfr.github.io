@@ -59,16 +59,6 @@ body {
 
 /* Section anchors: beri ruang untuk navbar fixed */
 
-/* Marquee */
-@keyframes marquee-x {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
-}
-.animate-marquee { animation: marquee-x 40s linear infinite; }
-.marquee-pause:hover .animate-marquee,
-.marquee-pause:focus-within .animate-marquee,
-.marquee-pause.is-paused .animate-marquee { animation-play-state: paused; }
-
 /* Focus visibility */
 a:focus-visible, button:focus-visible, input:focus-visible,
 textarea:focus-visible, select:focus-visible, [tabindex]:focus-visible {
@@ -78,7 +68,6 @@ textarea:focus-visible, select:focus-visible, [tabindex]:focus-visible {
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .animate-marquee { animation: none; transform: none; }
   *, *::before, *::after {
     animation-duration: 0.001ms !important;
     animation-iteration-count: 1 !important;

@@ -1,6 +1,8 @@
 import React from "react";
 import { SectionHeading, Reveal, Container } from "./Primitives";
 import { ABOUT, IDENTITY, SECTIONS, SKILLS } from "../data/portfolio";
+import { DeferredHalftone } from "./DeferredHalftone";
+import formalPhoto from "../assets/portfolio/profile-formal.webp";
 
 const scrollToContact = (e) => {
   e.preventDefault();
@@ -33,15 +35,48 @@ export const About = () => {
                 </li>
               ))}
             </ul>
+            <div className="mt-8 grid grid-cols-2 gap-3.5 sm:grid-cols-4">
+              {ABOUT.stats.map((s, i) => (
+                <div key={s.label} className="rounded-[18px] border border-sand-line bg-paper p-[18px]" data-testid={`about-stat-${i}`}>
+                  <p className="m-0 font-display text-[30px] font-bold leading-[1.1] text-olive">{s.value}</p>
+                  <p className="m-0 mt-1.5 text-sm font-semibold text-ink-muted">{s.label}</p>
+                </div>
+              ))}
+            </div>
           </Reveal>
 
           <Reveal delay={0.08} className="grid min-w-0 grid-cols-2 content-start gap-3.5">
-            {ABOUT.stats.map((s, i) => (
-              <div key={s.label} className="rounded-[18px] border border-sand-line bg-paper p-[22px]" data-testid={`about-stat-${i}`}>
-                <p className="m-0 font-display text-[34px] font-bold leading-[1.1] text-olive">{s.value}</p>
-                <p className="m-0 mt-1.5 text-sm font-semibold text-ink-muted">{s.label}</p>
+            {/* Foto formal dengan efek halftone (React Bits). Arahkan kursor / ketuk untuk melihat foto aslinya. */}
+            <figure className="col-span-2 m-0">
+              <div
+                role="img"
+                aria-label={`Foto formal ${IDENTITY.fullName}`}
+                className="relative aspect-[4/5] overflow-hidden rounded-[24px] border border-sand-line bg-paper"
+                data-testid="about-halftone"
+              >
+                <DeferredHalftone
+                  src={formalPhoto}
+                  width="800"
+                  height="1032"
+                  mode="duotone"
+                  shape="dot"
+                  cellSize={7}
+                  angle={45}
+                  inkColor="#20241F"
+                  accentColor="#E0A12E"
+                  paperColor="#FBFBF6"
+                  contrast={1.15}
+                  revealRadius={140}
+                  softness={0.6}
+                  linger={1.4}
+                  clickBurst
+                  intro
+                />
               </div>
-            ))}
+              <figcaption className="mt-2 text-center text-xs text-ink-muted">
+                Arahkan kursor atau ketuk foto untuk melihat versi aslinya.
+              </figcaption>
+            </figure>
             <div className="col-span-2 rounded-[18px] bg-olive p-[18px] text-rice" data-testid="about-profile-card">
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0">

@@ -3,6 +3,7 @@ import { toast } from "sonner";
 import { Copy, Check, Loader2, CheckCircle2 } from "lucide-react";
 import { SectionHeading, Reveal, Container } from "./Primitives";
 import { CONTACT, SOCIALS, SECTIONS, waLink } from "../data/portfolio";
+import StarBorder from "./reactbits/StarBorder";
 
 const EMPTY = { name: "", email: "", whatsapp: "", subject: CONTACT.subjects[0], message: "" };
 
@@ -74,15 +75,25 @@ export const Contact = () => {
               Punya project, ide produk, atau ingin berdiskusi tentang teknologi? Kirim pesan
               langsung lewat form ini.
             </p>
-            <a
+            <StarBorder
+              as="a"
               href={waLink()}
               target="_blank"
               rel="noopener noreferrer"
-              className="rounded-xl bg-turmeric px-[18px] py-3.5 text-center font-bold text-ink no-underline transition-colors hover:bg-[#D3941F]"
+              theme="dark"
+              color="#FBFBF6"
+              backgroundColor="#E0A12E"
+              textColor="#20241F"
+              borderColor="rgba(251, 251, 246, 0.25)"
+              radius={12}
+              thickness={1.5}
+              duration={4.5}
+              glow={0.8}
+              className="w-full px-[18px] py-3.5 text-center font-bold"
               data-testid="contact-whatsapp"
             >
               Chat WhatsApp
-            </a>
+            </StarBorder>
             <button
               type="button"
               onClick={copyEmail}

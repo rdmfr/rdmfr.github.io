@@ -1,5 +1,4 @@
-import React, { useState } from "react";
-import { Pause, Play } from "lucide-react";
+import React from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { STATUS_STYLES } from "../data/portfolio";
 
@@ -60,38 +59,6 @@ export const Card = ({ children, className = "", as: Tag = "div", ...rest }) => 
     {children}
   </Tag>
 );
-
-// ---------- Marquee ----------
-// Bergerak otomatis > 5 detik, jadi wajib bisa dijeda (WCAG 2.2.2): hover, fokus, atau tombol.
-export const Marquee = ({ items }) => {
-  const [paused, setPaused] = useState(false);
-  return (
-  <div className={`marquee-pause relative overflow-hidden border-y border-sand-line bg-paper py-3.5 ${paused ? "is-paused" : ""}`} aria-label="Teknologi yang saya gunakan">
-    <button
-      type="button"
-      onClick={() => setPaused((v) => !v)}
-      aria-pressed={paused}
-      aria-label={paused ? "Jalankan animasi teknologi" : "Jeda animasi teknologi"}
-      className="absolute inset-y-0 right-0 z-10 flex w-11 items-center justify-center border-l border-sand-line bg-paper text-olive transition-colors hover:text-turmeric-deep motion-reduce:hidden"
-      data-testid="marquee-toggle"
-    >
-      {paused ? <Play className="h-4 w-4" aria-hidden="true" /> : <Pause className="h-4 w-4" aria-hidden="true" />}
-    </button>
-    <ul className="animate-marquee flex w-max items-center whitespace-nowrap motion-reduce:w-full motion-reduce:flex-wrap motion-reduce:justify-center motion-reduce:gap-y-2">
-      {[...items, ...items].map((it, i) => (
-        <li
-          key={i}
-          aria-hidden={i >= items.length ? "true" : undefined}
-          className={`flex items-center text-sm font-semibold tracking-[1px] text-olive ${i >= items.length ? "motion-reduce:hidden" : ""}`}
-        >
-          <span className="px-5">{it}</span>
-          <span className="text-turmeric-deep" aria-hidden="true">◆</span>
-        </li>
-      ))}
-    </ul>
-  </div>
-  );
-};
 
 // ---------- Tag list: dipisah koma ----------
 export const TagList = ({ items, className = "" }) => (

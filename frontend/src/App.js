@@ -5,7 +5,7 @@ import { useReducedMotion } from "framer-motion";
 import { Toaster } from "sonner";
 import { Navbar } from "./components/Navbar";
 import { Hero } from "./components/Hero";
-import { Marquee } from "./components/Primitives";
+import { TechLoop } from "./components/TechLoop";
 import { About } from "./components/About";
 import { TechStack } from "./components/TechStack";
 import { Projects } from "./components/Projects";
@@ -18,11 +18,6 @@ import { Contact } from "./components/Contact";
 import { Footer } from "./components/Footer";
 import { FloatingWhatsApp } from "./components/FloatingWhatsApp";
 
-const MARQUEE = [
-  "LARAVEL", "REACT.JS", "PYTHON", "REST API", "MYSQL", "TAILWIND CSS",
-  "AUTOMATION", "DATA ANALYSIS", "PHP", "GIT / GITHUB", "DIGITAL PRODUCTS",
-];
-
 const Page = () => (
   <div className="App relative min-h-screen bg-rice font-sans text-ink antialiased">
     <a
@@ -32,9 +27,9 @@ const Page = () => (
       Lewati ke konten
     </a>
     <Navbar />
-    <main id="main" className="relative">
+    <main id="main" className="relative overflow-x-clip">
       <Hero />
-      <Marquee items={MARQUEE} />
+      <TechLoop />
       <About />
       <TechStack />
       <Projects />

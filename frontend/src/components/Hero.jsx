@@ -1,7 +1,7 @@
 import React from "react";
-import { Terminal } from "./Terminal";
 import { HERO, SOCIALS, IDENTITY, waLink } from "../data/portfolio";
 import atapBeranda from "../assets/portfolio/atap-beranda.webp";
+import StarBorder from "./reactbits/StarBorder";
 
 const socialLinks = [
   { key: "github", href: SOCIALS.github, label: "GitHub", external: true },
@@ -19,9 +19,9 @@ const scrollToId = (id) => (e) => {
 export const Hero = () => {
   return (
     <section id="home" className="pt-[92px] lg:pt-[96px]">
-      <div className="mx-auto grid max-w-[1200px] grid-cols-1 gap-10 px-5 pb-14 pt-6 sm:px-6 lg:grid-cols-[minmax(0,1fr)_minmax(340px,420px)] lg:gap-x-14 lg:pt-9">
+      <div className="mx-auto grid max-w-[1200px] grid-cols-1 items-center gap-12 px-5 pb-16 pt-6 sm:px-6 lg:min-h-[calc(100svh-96px)] lg:grid-cols-[minmax(0,1fr)_minmax(360px,440px)] lg:gap-x-16 lg:pb-16 lg:pt-4">
         {/* Teks utama */}
-        <div className="order-1 min-w-0">
+        <div className="min-w-0">
           <h1 className="m-0 font-display text-[40px] font-bold leading-[1.02] tracking-[-1.5px] text-ink sm:text-[52px] lg:text-[clamp(52px,5.4vw,68px)]">
             {HERO.headline}
           </h1>
@@ -36,15 +36,25 @@ export const Hero = () => {
             >
               View My Work
             </a>
-            <a
+            <StarBorder
+              as="a"
               href={waLink()}
               target="_blank"
               rel="noopener noreferrer"
-              className="whitespace-nowrap rounded-xl border-[1.5px] border-olive px-6 py-[14px] text-center text-base font-semibold text-olive no-underline transition-colors hover:bg-olive hover:text-rice"
+              theme="light"
+              color="#E0A12E"
+              backgroundColor="#F1F0E8"
+              textColor="#3E5641"
+              borderColor="rgba(62, 86, 65, 0.5)"
+              radius={12}
+              thickness={1.5}
+              duration={5}
+              glow={0.7}
+              className="whitespace-nowrap px-6 py-[15px] text-base font-semibold"
               data-testid="hero-contact-btn"
             >
               Let's Work Together
-            </a>
+            </StarBorder>
           </div>
 
           <ul className="m-0 mt-[22px] flex list-none flex-wrap gap-x-[18px] gap-y-3 p-0 text-sm font-semibold" aria-label="Tautan sosial">
@@ -63,38 +73,41 @@ export const Hero = () => {
           </ul>
         </div>
 
-        {/* Foto profil + HP Atap */}
-        <div className="relative order-2 mx-auto w-full max-w-[420px] min-w-0 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mx-0 lg:self-center">
-          <div className="relative pb-10 pl-10">
-            <img
-              src={IDENTITY.avatarUrl}
-              alt={`Foto ${IDENTITY.name}`}
-              width="896"
-              height="896"
-              fetchPriority="high"
-              className="block aspect-[4/5] w-full rounded-[28px] bg-[#D3D6C3] object-cover"
-            />
+        {/* Foto profil (tanpa latar) di atas panel olive + HP Atap */}
+        <div className="relative mx-auto w-full max-w-[360px] min-w-0 sm:max-w-[420px] lg:mx-0 lg:max-w-none lg:justify-self-end">
+          <div className="relative pb-9 pl-9 sm:pb-10 sm:pl-10">
+            <div className="relative">
+              <div aria-hidden="true" className="absolute inset-x-0 bottom-0 top-[17%] overflow-hidden rounded-[28px] bg-olive">
+                <div className="absolute left-1/2 top-[-18%] h-[70%] w-[90%] -translate-x-1/2 rounded-full bg-turmeric/30 blur-3xl" />
+                <div className="absolute inset-0 bg-[radial-gradient(rgba(251,251,246,0.09)_1px,transparent_1px)] [background-size:14px_14px]" />
+              </div>
+              <img
+                src={IDENTITY.avatarUrl}
+                alt={`Foto ${IDENTITY.name}`}
+                width="840"
+                height="975"
+                fetchPriority="high"
+                className="relative block h-auto w-full rounded-b-[28px]"
+              />
+            </div>
             <img
               src={atapBeranda}
               alt="Layar beranda aplikasi kasir Atap buatan saya"
               width="720"
               height="1600"
-              className="absolute bottom-0 left-0 block w-[34%] -rotate-[5deg] rounded-[18px] border-[5px] border-ink shadow-[0_18px_40px_rgba(32,36,31,0.25)] motion-reduce:rotate-0"
+              loading="lazy"
+              decoding="async"
+              className="absolute bottom-0 left-0 z-[2] block w-[32%] -rotate-[5deg] rounded-[18px] border-[5px] border-ink shadow-[0_18px_40px_rgba(32,36,31,0.28)] motion-reduce:rotate-0"
             />
           </div>
           <a
             href="#project-alfalah"
             onClick={scrollToId("project-alfalah")}
-            className="absolute -top-3 right-0 max-w-[80%] rounded-[14px] border border-sand-line bg-paper px-3.5 py-2.5 text-sm font-semibold leading-snug text-ink no-underline shadow-[0_10px_24px_rgba(32,36,31,0.12)] transition-colors hover:border-olive sm:-right-3"
+            className="absolute -bottom-1 right-0 z-[3] max-w-[62%] rounded-[14px] border border-sand-line bg-paper px-3.5 py-2.5 text-sm font-semibold leading-snug text-ink no-underline shadow-[0_10px_24px_rgba(32,36,31,0.14)] transition-colors hover:border-olive sm:-right-3"
             data-testid="hero-alfalah-label"
           >
             Akan rilis: Website SMKS Al-Falah
           </a>
-        </div>
-
-        {/* Terminal */}
-        <div className="order-3 min-w-0 lg:col-start-1 lg:row-start-2">
-          <Terminal />
         </div>
       </div>
     </section>

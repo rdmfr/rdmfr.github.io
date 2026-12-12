@@ -1,4 +1,3 @@
-import profileImage from "../assets/portfolio/profile.webp";
 import erpImage from "../assets/portfolio/erp-dashboard.webp";
 import momentImage from "../assets/portfolio/moment-dashboard.webp";
 import rdclothImage from "../assets/portfolio/rdcloth-dashboard.webp";
@@ -35,7 +34,7 @@ export const IDENTITY = {
   positioning:
     "Menghubungkan teknologi, data, pendidikan, dan solusi digital untuk menciptakan sesuatu yang bermanfaat.",
   availability: "Available for Projects",
-  avatarUrl: profileImage,
+  avatarUrl: "/images/profile-cutout.webp", // di public/ agar bisa di-preload dari index.html (LCP)
 };
 
 export const SITE_URL = "https://rdmfr.netlify.app/";
