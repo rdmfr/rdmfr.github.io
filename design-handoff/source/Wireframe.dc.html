@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Wireframe kasar beranda</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div style="width: 1280px; box-sizing: border-box; padding: 48px; background: #FFFFFF; font-family: 'Plus Jakarta Sans', sans-serif; color: #2B2B2B; display: flex; flex-direction: column; gap: 14px">
+<h1 style="margin: 0 0 4px; font-size: 30px">Wireframe kasar: urutan dan isi tiap section</h1>
+<p style="margin: 0 0 18px; color: #666; font-size: 16px">Kotak abu = isi lama (tetap ada). Kotak bergaris kuning = tambahan baru. Teks kanan = alasan penempatan.</p>
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="10">
+<div style="display: flex; gap: 20px; align-items: stretch">
+<div style="flex: 0 0 860px; border-radius: 10px; padding: 16px 18px; box-sizing: border-box; {{r.box}}">
+<p style="margin: 0; font-weight: 700; font-size: 17px">{{r.t}}</p>
+<div style="margin-top: 10px; display: flex; gap: 10px; flex-wrap: wrap">
+<sc-for list="{{r.parts}}" as="p" hint-placeholder-count="3"><span style="{{p.style}}">{{p.l}}</span></sc-for>
+</div>
+</div>
+<p style="flex: 1 1 auto; margin: 0; align-self: center; font-size: 14px; color: #555; line-height: 1.5">{{r.why}}</p>
+</div>
+</sc-for>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":2050}}'>
+class Component extends DCLogic {
+renderVals() {
+const old = 'background: #F0F0F0; border: 1px solid #D6D6D6';
+const neu = 'background: #FFF8E6; border: 2px dashed #D9A030';
+const pOld = 'background: #DCDCDC; border-radius: 6px; padding: 10px 14px; font-size: 14px';
+const pNew = 'background: #F7DFA0; border-radius: 6px; padding: 10px 14px; font-size: 14px; font-weight: 600';
+const mk = (t, box, parts, why) => ({ t, box: box === 'n' ? neu : old, why, parts: parts.map((x) => ({ l: x.replace(/^\+ /, ''), style: x.startsWith('+ ') ? pNew : pOld })) });
+return { rows: [
+mk('Navbar', 'o', ['Logo RDMFR', 'Home / About / Projects / Services / Building / Contact', '+ Let\'s Work Together ke WhatsApp'], 'Menu lama tetap. Tombol kanan sekarang langsung membuka WhatsApp, bukan scroll.'),
+mk('Hero', 'o', ['Badge Available', 'Judul + subjudul lama', 'View My Work / Let\'s Work Together', 'Terminal', '+ Foto profil besar', '+ HP Atap menempel di foto', '+ Label "Baru rilis: Al-Falah"'], 'Satu hal yang diingat orang: wajah + karya nyata langsung di layar pertama.'),
+mk('Marquee tech', 'o', ['LARAVEL ◆ REACT.JS ◆ ... ◆ DIGITAL PRODUCTS'], 'Tetap, sebagai pemisah tipis.'),
+mk('01 About me', 'o', ['2 paragraf', '6 chip bidang', '4 statistik', 'Kartu profil mini'], 'Isi lama, ditata 2 kolom.'),
+mk('02 Tech stack', 'o', ['Filter 6 kategori', 'Grid 20 teknologi'], 'Filter tetap bisa diklik.'),
+mk('03 Featured projects', 'n', ['+ Kartu besar: Website SMKS Al-Falah', '+ Kartu besar: Atap', 'Grid 6 project lama + modal case study'], 'Karya terbaru dan yang sudah dipakai ditaruh paling atas, project lama di bawahnya.'),
+mk('04 Services', 'o', ['01 Web Development', '02 Custom Business System', '03 Automation', '04 Data & Analytics', '05 Digital Products'], 'Isi lama.'),
+mk('05 The lab', 'o', ['5 eksperimen', 'Panel Currently Building'], 'Isi lama.'),
+mk('06 Experience + 07 GitHub', 'o', ['Timeline 3 item (data asli, bukan placeholder)', 'Statistik + 6 repo live'], 'Dua section berdampingan supaya halaman tidak terlalu panjang.'),
+mk('08 Teaching & sharing', 'n', ['Paragraf + 5 topik', '+ Foto pelatihan BBPVP (keterangan netral)'], 'Tanpa label jabatan. Foto jadi bukti, bukan klaim.'),
+mk('09 Contact', 'n', ['Kartu Start a Conversation', 'Form lama', '+ Tombol WhatsApp', '+ Kolom No. WhatsApp', '+ Netlify Forms'], 'Pesan tidak lagi hilang di HP tanpa aplikasi email.'),
+mk('Footer + tombol WA melayang', 'n', ['Designed & Built by', '+ Tombol WA melayang di semua layar'], 'Calon klien bisa chat dari posisi mana pun.')
+] };
+}
+}
+</script>
+</body>
+</html>

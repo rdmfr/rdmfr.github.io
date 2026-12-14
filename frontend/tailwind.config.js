@@ -12,7 +12,19 @@ module.exports = {
         md: 'calc(var(--radius) - 2px)',
         sm: 'calc(var(--radius) - 4px)'
       },
+      fontFamily: {
+        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+        display: ['"Bricolage Grotesque"', '"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+        mono: ['"JetBrains Mono"', 'ui-monospace', 'Menlo', 'monospace'],
+      },
       colors: {
+        // Palet hangat (design-handoff)
+        rice: '#F1F0E8',
+        paper: '#FBFBF6',
+        ink: { DEFAULT: '#20241F', soft: '#4A564C', muted: '#5E6B5F' },
+        olive: { DEFAULT: '#3E5641', light: '#8DB07E', pale: '#CFE0C9' },
+        turmeric: { DEFAULT: '#E0A12E', deep: '#8A5F12', light: '#E9C46A' },
+        sand: { DEFAULT: '#E3E4D6', line: '#DADCCB', strong: '#CDD0BC' },
         background: 'hsl(var(--background))',
         foreground: 'hsl(var(--foreground))',
         card: {
